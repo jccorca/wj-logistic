@@ -3,21 +3,233 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WJ Logistic · Prototipo</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="description" content="Diseño de producto de WJ Logistic: UI kit, mockup de la app del conductor y mockup del panel del coordinador.">
+  <title>WJ Logistic · Diseño de producto</title>
+  <style>
+    :root{
+      --navy:#0b1730; --navy2:#14264d; --navy3:#1e3a8a;
+      --ink:#0f172a; --muted:#64748b; --line:#e5e9f0; --bg:#eef2f7; --card:#ffffff;
+      --amber:#f59e0b; --amber-d:#b45309; --amber-l:#fff7e6;
+      --green:#059669; --green-l:#dcfce7; --green-d:#166534;
+      --blue:#2563eb; --blue-l:#dbeafe; --blue-d:#1e40af;
+      --violet:#6d28d9; --violet-l:#ede9fe; --violet-d:#5b21b6;
+      --sh-1:0 1px 2px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.05);
+      --sh-2:0 6px 14px rgba(15,23,42,.08),0 18px 40px rgba(15,23,42,.10);
+      --radius:18px;
+      --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--amber);color:var(--navy);font-weight:750;padding:10px 14px;border-radius:10px;text-decoration:none;transition:top .15s}
+    .skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}
+    .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+
+    /* Cabecera y portada sobre azul marino */
+    .top{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+    .top::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(900px 420px at 85% -10%,rgba(245,158,11,.18),transparent 62%),
+      radial-gradient(700px 380px at 0% 110%,rgba(30,58,138,.55),transparent 65%);
+      pointer-events:none}
+    .top > *{position:relative}
+    .bar{border-bottom:1px solid rgba(255,255,255,.09)}
+    .bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .logo{width:42px;height:42px;border-radius:12px;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.02em;flex:none}
+    .brand b{display:block;font-size:15px;font-weight:750;letter-spacing:-.01em;line-height:1.2}
+    .brand small{display:block;font-size:11.5px;color:#a9b8d0;margin-top:2px}
+    .bar-tag{font-size:11.5px;color:#c7d3e5;border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:999px;white-space:nowrap}
+
+    .hero{padding-top:54px;padding-bottom:78px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:11.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
+    .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--amber)}
+    .hero h1{margin:0;max-width:760px;font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+    .hero h1 em{font-style:normal;color:var(--amber)}
+    .hero p{margin:18px 0 0;max-width:660px;font-size:clamp(15px,1.6vw,17.5px);line-height:1.6;color:#c7d3e5}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+    .chips li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:7px 12px;border-radius:999px}
+    .chips svg{width:14px;height:14px;color:var(--amber);flex:none}
+
+    /* Entregables */
+    main{padding-bottom:10px}
+    .items{margin-top:-40px;position:relative}
+    .grid{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:18px;align-items:stretch}
+    .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 20px;box-shadow:var(--sh-1);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:#cbd5e1}
+    .card:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+    .card .go{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13.5px;font-weight:750;color:var(--blue-d)}
+    .card .go svg{width:16px;height:16px;transition:transform .16s ease}
+    .card:hover .go svg{transform:translateX(3px)}
+    .card h2{margin:14px 0 8px;font-size:21px;line-height:1.18;letter-spacing:-.02em;font-weight:800}
+    .card p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+    .card .link{color:inherit;text-decoration:none}
+    .card .link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+    .pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11px;font-weight:750;padding:4px 10px;border-radius:999px;letter-spacing:.01em}
+    .pill i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+    .pill.amber{background:var(--amber-l);color:var(--amber-d)}
+    .pill.blue{background:var(--blue-l);color:var(--blue-d)}
+    .pill.violet{background:var(--violet-l);color:var(--violet-d)}
+    .pill.green{background:var(--green-l);color:var(--green-d)}
+    .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;margin-bottom:2px}
+    .ic svg{width:23px;height:23px}
+    .ic.amber{background:var(--amber-l);color:var(--amber-d)}
+    .ic.blue{background:var(--blue-l);color:var(--blue-d)}
+    .ic.violet{background:var(--violet-l);color:var(--violet-d)}
+    .card.feature{background:linear-gradient(155deg,var(--navy) 0%,var(--navy2) 100%);border-color:rgba(255,255,255,.08);color:#fff;overflow:hidden}
+    .card.feature::before{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.32),transparent 68%);pointer-events:none}
+    .card.feature > *{position:relative}
+    .card.feature:hover{border-color:rgba(245,158,11,.45)}
+    .card.feature .pill{background:rgba(245,158,11,.16);color:#fbbf24}
+    .card.feature p{color:#c7d3e5}
+    .card.feature .go{color:var(--amber)}
+    .card.feature .ic{background:rgba(245,158,11,.16);color:var(--amber)}
+    .card.feature .facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+    .card.feature .facts li{font-size:11px;font-weight:650;color:#dbe4f0;background:rgba(255,255,255,.08);padding:4px 9px;border-radius:999px}
+
+    /* Versión anterior */
+    .prev{margin-top:34px}
+    .prev-box{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--card);border:1px dashed #cbd5e1;border-radius:16px;padding:18px 20px}
+    .prev-box .txt{display:flex;align-items:flex-start;gap:13px;min-width:240px;flex:1}
+    .prev-box .ic{width:38px;height:38px;border-radius:10px;background:var(--bg);color:var(--muted);margin:0}
+    .prev-box .ic svg{width:19px;height:19px}
+    .prev-box h2{margin:0 0 3px;font-size:14.5px;font-weight:750;letter-spacing:-.01em}
+    .prev-box p{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:620px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:750;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .15s ease,border-color .15s ease,transform .15s ease;white-space:nowrap}
+    .btn.ghost{background:#fff;color:var(--ink);border-color:#cbd5e1}
+    .btn.ghost:hover{background:var(--bg);border-color:#94a3b8}
+    .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .btn svg{width:15px;height:15px}
+
+    .foot{margin-top:44px;border-top:1px solid var(--line)}
+    .foot-in{display:flex;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;padding-top:20px;padding-bottom:30px;font-size:11.5px;color:var(--muted);line-height:1.6}
+    .foot b{color:#475569;font-weight:700}
+
+    @media (max-width:1020px){
+      .grid{grid-template-columns:1fr 1fr}
+      .card.feature{grid-column:1 / -1}
+      .card.feature p{max-width:640px}
+    }
+    @media (max-width:680px){
+      .wrap{padding:0 16px}
+      .hero{padding-top:38px;padding-bottom:64px}
+      .grid{grid-template-columns:1fr;gap:14px}
+      .items{margin-top:-36px}
+      .card{padding:20px 18px 18px}
+      .card .go{margin-top:16px;min-height:32px}
+      .prev-box{padding:16px}
+      .bar-in{padding-top:13px;padding-bottom:13px}
+      .bar-tag{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none !important}
+      .card:hover{transform:none}
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar" id="topbar"></header>
-  <div class="hintbar" id="hintbar"></div>
-  <main id="app"></main>
-  <div id="modal-root"></div>
-  <div class="toast" id="toast"></div>
+  <a class="skip" href="#contenido">Saltar a los entregables</a>
 
-  <script src="js/data.js"></script>
-  <script src="js/driver.js"></script>
-  <script src="js/panel.js"></script>
-  <script src="js/panel-modals.js"></script>
-  <script src="js/optimizer.js"></script>
-  <script src="js/app.js"></script>
+  <div class="top">
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="brand" href="./" aria-label="WJ Logistic · Diseño de producto">
+          <span class="logo" aria-hidden="true">WJ</span>
+          <span>
+            <b>WJ Logistic</b>
+            <small>Diseño de producto · Fase 1</small>
+          </span>
+        </a>
+        <span class="bar-tag">Valle de Aburrá · v0.2</span>
+      </div>
+    </header>
+
+    <section class="hero wrap" aria-labelledby="titulo">
+      <p class="eyebrow">Fase 1 · Diseño</p>
+      <h1 id="titulo">El reparto de WJ Logistic, <em>pantalla por pantalla.</em></h1>
+      <p>Los mockups de alta fidelidad de la app del conductor y del panel del coordinador, junto con el sistema de diseño que comparten. Todo en HTML, CSS y JavaScript puro: se abre desde el celular o el computador, sin instalar nada.</p>
+      <ul class="chips" aria-label="Características">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Funciona sin conexión</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Azul marino + ámbar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>8 decisiones cerradas aplicadas</li>
+      </ul>
+    </section>
+  </div>
+
+  <main id="contenido">
+    <section class="items wrap" aria-label="Entregables de diseño">
+      <div class="grid">
+
+        <article class="card feature">
+          <span class="pill amber"><i></i>Nuevo · 01/01/2027</span>
+          <div class="ic amber" style="margin-top:18px" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".55"/></svg>
+          </div>
+          <h2><a class="link" href="ui-kit/index.html">UI kit y sistema de diseño</a></h2>
+          <p>Una página navegable con los fundamentos y componentes que comparten la app y el panel: marca, color, tipografía, iconos, formularios, estados, microcopy y cómo usarlo en producción.</p>
+          <ul class="facts" aria-label="Contenido del UI kit">
+            <li>22 secciones</li>
+            <li>27 tokens con contraste</li>
+            <li>69 iconos</li>
+            <li>13 fragmentos de código</li>
+          </ul>
+          <span class="go" aria-hidden="true">Abrir el UI kit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </article>
+
+        <article class="card">
+          <span class="pill blue"><i></i>Mockup · aprobado 26/12/2026</span>
+          <div class="ic blue" style="margin-top:18px" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+          </div>
+          <h2><a class="link" href="app-conductor/index.html">App del conductor</a></h2>
+          <p>Ruta del día, paradas con evidencia, combustible, cierre de caja y sincronización sin señal. Voseo antioqueño y toque grande pensado para el celular.</p>
+          <span class="go" aria-hidden="true">Abrir el mockup
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </article>
+
+        <article class="card">
+          <span class="pill violet"><i></i>Mockup · aprobado 26/12/2026</span>
+          <div class="ic violet" style="margin-top:18px" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 14h4" opacity=".6"/></svg>
+          </div>
+          <h2><a class="link" href="panel-coordinador/index.html">Panel del coordinador</a></h2>
+          <p>Tablero, rutas y optimizador con mapa, rendiciones de caja, combustible, novedades, flota, documentos y reportes para el día a día de la operación.</p>
+          <span class="go" aria-hidden="true">Abrir el mockup
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="prev wrap" aria-labelledby="t-prev">
+      <div class="prev-box">
+        <div class="txt">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </div>
+          <div>
+            <h2 id="t-prev">Versión anterior: prototipo navegable</h2>
+            <p>El prototipo con el que se presentó la idea al dueño y se cerraron las 8 decisiones (25/12/2026). Se conserva como referencia; el diseño vigente está en los entregables de arriba.</p>
+          </div>
+        </div>
+        <a class="btn ghost" href="prototipo/index.html">
+          Abrir el prototipo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span><b>WJ Logistic</b> · Diseño de producto · Fase 1 — App del conductor, panel del coordinador y UI kit.</span>
+      <span>HTML, CSS y JS puro · sin dependencias, sin fuentes externas, sin conexión.</span>
+    </div>
+  </footer>
 </body>
 </html>

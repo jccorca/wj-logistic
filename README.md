@@ -1,33 +1,31 @@
-# WJ Logistic — Prototipo navegable
+# WJ Logistic · Diseño de producto (Fase 1)
 
-Prototipo clickeable de la app de gestión de reparto para **WJ Logistic** (Valle de Aburrá, Antioquia).
-Sirve para presentarle la idea al dueño antes de programar la app real.
+Mockups de alta fidelidad y sistema de diseño de la app de reparto para **WJ Logistic** (Valle de Aburrá, Antioquia).
+HTML, CSS y JavaScript puro: sin dependencias, sin fuentes externas y sin conexión.
 
 **Link publicado:** https://jccorca.github.io/wj-logistic/
 
+## Qué hay publicado
+
+| Ruta | Qué es |
+|---|---|
+| [`index.html`](index.html) | Portada con los enlaces a todo lo demás |
+| [`ui-kit/index.html`](ui-kit/index.html) | **UI kit / sistema de diseño** (01/01/2027): 22 secciones, 27 tokens con contraste, 69 iconos, 13 fragmentos de código y demos interactivas. Para producción se copian `ui-kit/ui-kit.css` y `ui-kit/icons.js`; el resto es documentación |
+| [`app-conductor/index.html`](app-conductor/index.html) | Mockup de la **app del conductor** (aprobado 26/12/2026) |
+| [`panel-coordinador/index.html`](panel-coordinador/index.html) | Mockup del **panel del coordinador** (aprobado 26/12/2026) |
+| [`prototipo/index.html`](prototipo/index.html) | Prototipo navegable anterior (aprobado 25/12/2026); se conserva como referencia |
+
+Los originales editables viven en `OneDrive\Documents\Default Project\diseño\` (`app-conductor`, `panel-coordinador`, `ui-kit`). Este repositorio es la copia publicada.
+
 ## Cómo abrirlo
 
-- **En línea:** abre el link de arriba desde el celular o el computador.
-- **Local:** doble clic en `index.html` (no necesita internet ni instalar nada; solo los enlaces a Google Maps necesitan conexión).
-- O servirlo localmente: `python -m http.server 8765` en esta carpeta y abrir `http://127.0.0.1:8765/index.html`.
+- **En línea:** https://jccorca.github.io/wj-logistic/ desde el celular o el computador.
+- **Local:** doble clic en `index.html`, o `python -m http.server 8767` en esta carpeta y abrir `http://127.0.0.1:8767/index.html`.
+- Los enlaces entre las carpetas son relativos (`ui-kit/` enlaza a `../app-conductor/index.html` y `../panel-coordinador/index.html`), así que todo funciona igual en local y en GitHub Pages.
 
-Arriba hay dos vistas, **App conductor** (marco de teléfono) y **Panel coordinador**; además el botón **Con señal / Sin señal** (simula la conexión del celular) y **Reiniciar** (vuelve todo al estado inicial). El panel incluye una vista **Optimizar ruta** con mapa para reordenar las paradas pendientes de la Ruta Norte; cada tienda (en el mapa, en la lista y en la app del conductor) abre **Google Maps** con la dirección de destino.
+## Prototipo anterior (guion de demo)
 
-## Guion de demo (20 minutos)
-
-1. **El problema (2 min).** Hoy rutas, caja y flota viven en cuadernos, Excel y WhatsApp: el cuadre se revisa tarde y las fotos quedan regadas.
-2. **App del conductor (6 min).** Abrir una parada pendiente → marcar **Entregado** con foto y monto (probar un monto distinto para ver el motivo obligatorio); marcar otra como **No entregado** con motivo. Tocar **Abrir en Google Maps** en la tarjeta de la dirección para mostrar cómo navega el conductor (se abre en otra pestaña). Luego **Cargar combustible** con foto del ticket, galones, odómetro y medio de pago (efectivo de caja, tarjeta empresa o plata propia); si el odómetro o el precio están fuera de rango, la app avisa y la marca para revisión. Por último **Caja** → cerrar ruta con km de llegada y efectivo entregado; probar el botón de faltante para ver el descuadre.
-3. **Modo sin conexión (1,5 min).** Activar **Sin señal** y registrar una entrega o carga: queda en el celular con contador de pendientes. Volver a **Con señal** y mostrar cómo se sincroniza.
-4. **Optimizar paradas con mapa (3 min).** En el panel, **Optimizar ruta** (o desde **Rutas** → Ruta Norte → **Abrir optimizador**). Mostrar el mapa con las 28 paradas, las 10 entregadas y las 18 pendientes en su orden actual (115,6 km / 4 h 49 min, ida y regreso a bodega). Pulsar **Optimizar paradas**: aparece la propuesta (91,3 km / 3 h 48 min; ahorro de 24,3 km y ~1 h 01 min) con el recorrido actual punteado gris y el propuesto en azul. Pulsar **Aplicar orden a la ruta** y volver a la **App conductor**: la siguiente parada ya es la primera de la propuesta (Tienda Los Amigos). En el mapa o en la lista, hacer clic en cualquier tienda abre Google Maps con esa dirección. **Restaurar orden** devuelve la secuencia original.
-5. **Panel del coordinador (4,5 min).** **Tablero** con KPIs y alertas; abrir una ruta para **validar** u **observar** el cierre; en **Combustible**, revisar la carga pendiente con ticket, aprobar u observar, y ver reembolsos de plata propia; en **Novedades**, pasar una novedad a reparación (la van queda en taller); recorrer **Flota**, **Documentos** y **Reportes**; exportar rutas a CSV.
-6. **Cierre (3 min).** Qué resuelve el MVP, qué se propone para la primera fase (9–11 semanas, piloto con 1–2 rutas), preguntas para cerrar reglas del cuadre con el dueño. Aclarar que el orden del prototipo es una estimación (distancia en línea recta × 1,32 y 24 km/h promedio) y que en la app real se conecta un motor de ruteo con tráfico; la navegación final la hace Google Maps.
-
-**Preguntas clave para el dueño al final:** ¿el conductor rinde el efectivo el mismo día?, ¿los cobros son siempre al entregar?, ¿cómo se reembolsa la plata propia del combustible?, ¿hay más de una ruta por van al día?, ¿las paradas tienen horarios fijos (ventanas horarias) o solo un orden?, ¿quién arma hoy el orden de la ruta y cuánto tiempo le toma?
-
-## Estructura
-
-- `index.html` + `styles.css` + `js/` — prototipo (HTML/CSS/JS sin dependencias). El optimizador y el mapa SVG están en `js/optimizer.js`; las coordenadas de las paradas, en `js/data.js`.
-- Los datos son de ejemplo y viven en `js/data.js`; el botón **Reiniciar** restaura todo.
+El prototipo de `prototipo/` es el que se usó para presentar la idea y cerrar las 8 decisiones con el dueño: app del conductor (entregas, evidencias, combustible, caja, modo sin señal), panel del coordinador (tablero, rutas, optimizador con mapa, combustible, novedades, flota, documentos, reportes) y enlaces a Google Maps. Conserva su propio `index.html`, `styles.css` y `js/`.
 
 ## Cómo actualizarlo
 
@@ -35,6 +33,6 @@ Hacer cambios en los archivos, commit y push a la rama `main`; GitHub Pages se a
 
 ```bash
 git add .
-git commit -m "cambio en el prototipo"
+git commit -m "descripción del cambio"
 git push
 ```

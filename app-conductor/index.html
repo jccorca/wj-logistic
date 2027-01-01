@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WJ Logistic · Mockup App del conductor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="review">
+    <header class="review-top">
+      <div class="review-brand">
+        <div class="review-logo">WJ</div>
+        <div>
+          <div class="review-title">WJ Logistic · Mockup de alta fidelidad</div>
+          <div class="review-sub">App del conductor · v0.2 · Decisiones cerradas 26/12/2026</div>
+        </div>
+      </div>
+      <div class="review-actions">
+        <button class="tool-btn" id="btn-notes" type="button" onclick="toggleNotes()">Anotaciones</button>
+        <button class="tool-btn" id="btn-online" type="button" onclick="toggleOnline()">Con señal</button>
+        <button class="tool-btn" type="button" onclick="resetDemo()">Reiniciar demo</button>
+      </div>
+    </header>
+
+    <div class="review-grid">
+      <aside class="panel screen-map" id="screen-map" aria-label="Mapa de pantallas"></aside>
+
+      <main class="stage">
+        <div class="phone" id="phone">
+          <div class="phone-status">
+            <span id="status-time">10:32</span>
+            <span class="phone-status-r" id="status-right"></span>
+          </div>
+          <div class="phone-body" id="phone-body"></div>
+          <nav class="phone-tabs" id="phone-tabs" aria-label="Navegación de la app"></nav>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          <div id="sheet-root"></div>
+        </div>
+        <div class="stage-caption" id="stage-caption"></div>
+      </main>
+
+      <aside class="panel notes" id="notes" aria-label="Anotaciones de diseño"></aside>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/screens-core.js"></script>
+  <script src="js/screens-forms.js"></script>
+  <script src="js/screens-ops.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b1730">
+  <title>UI Kit · WJ Logistic</title>
+  <meta name="description" content="Sistema de diseño de WJ Logistic: tokens, componentes y patrones de la app del conductor y del panel del coordinador.">
+  <link rel="stylesheet" href="ui-kit.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= Barra lateral ================= -->
+  <aside class="side doc-side" id="doc-side" aria-label="Secciones del UI kit">
+    <div class="side-brand">
+      <div class="logo" aria-hidden="true">WJ</div>
+      <div class="sb-t">
+        <strong>WJ Logistic</strong>
+        <span>UI Kit · v0.2</span>
+      </div>
+    </div>
+    <nav class="side-nav doc-nav" aria-label="Secciones del sistema de diseño">
+      <div class="side-group-title">Fundamentos</div>
+      <a class="side-item" href="#marca" data-title="Fundamentos · Marca y logo"><span data-i="shield" data-s="16"></span>Marca y logo</a>
+      <a class="side-item" href="#color" data-title="Fundamentos · Color"><span data-i="droplet" data-s="16"></span>Color</a>
+      <a class="side-item" href="#tipografia" data-title="Fundamentos · Tipografía"><span data-i="type" data-s="16"></span>Tipografía</a>
+      <a class="side-item" href="#espaciado" data-title="Fundamentos · Espaciado y radios"><span data-i="layers" data-s="16"></span>Espaciado y radios</a>
+      <a class="side-item" href="#iconografia" data-title="Fundamentos · Iconografía"><span data-i="grid" data-s="16"></span>Iconografía</a>
+      <a class="side-item" href="#accesibilidad" data-title="Fundamentos · Accesibilidad y movimiento"><span data-i="eye" data-s="16"></span>Accesibilidad y movimiento</a>
+
+      <div class="side-group-title">Componentes</div>
+      <a class="side-item" href="#botones" data-title="Componentes · Botones"><span data-i="arrowRight" data-s="16"></span>Botones</a>
+      <a class="side-item" href="#pills" data-title="Componentes · Pills y etiquetas"><span data-i="tag" data-s="16"></span>Pills y etiquetas</a>
+      <a class="side-item" href="#kpis" data-title="Componentes · KPIs y estadísticas"><span data-i="chart" data-s="16"></span>KPIs y estadísticas</a>
+      <a class="side-item" href="#tarjetas" data-title="Componentes · Tarjetas y cálculo"><span data-i="file" data-s="16"></span>Tarjetas y cálculo</a>
+      <a class="side-item" href="#parada" data-title="Componentes · Tarjeta de parada"><span data-i="pin" data-s="16"></span>Tarjeta de parada</a>
+      <a class="side-item" href="#tablas" data-title="Componentes · Tablas"><span data-i="grid" data-s="16"></span>Tablas</a>
+      <a class="side-item" href="#formularios" data-title="Componentes · Formularios"><span data-i="note" data-s="16"></span>Formularios</a>
+      <a class="side-item" href="#mensajes" data-title="Componentes · Mensajes y resultados"><span data-i="alert" data-s="16"></span>Mensajes y resultados</a>
+      <a class="side-item" href="#modal" data-title="Componentes · Modal"><span data-i="window" data-s="16"></span>Modal</a>
+      <a class="side-item" href="#toast" data-title="Componentes · Toast"><span data-i="message" data-s="16"></span>Toast</a>
+      <a class="side-item" href="#sincronizacion" data-title="Componentes · Sincronización"><span data-i="sync" data-s="16"></span>Sincronización</a>
+      <a class="side-item" href="#navegacion" data-title="Componentes · Navegación"><span data-i="menu" data-s="16"></span>Navegación</a>
+      <a class="side-item" href="#mapa" data-title="Componentes · Mapa"><span data-i="map" data-s="16"></span>Mapa</a>
+      <a class="side-item" href="#otros" data-title="Componentes · Personas, tiempo y pasos"><span data-i="users" data-s="16"></span>Personas, tiempo y pasos</a>
+
+      <div class="side-group-title">Patrones</div>
+      <a class="side-item" href="#microcopy" data-title="Patrones · Microcopy"><span data-i="help" data-s="16"></span>Microcopy</a>
+      <a class="side-item" href="#handoff" data-title="Patrones · Cómo usarlo"><span data-i="code" data-s="16"></span>Cómo usarlo</a>
+    </nav>
+    <div class="side-foot">
+      <div>
+        <b>WJ Logistic · Valle de Aburrá</b>
+        <span>HTML, CSS y JS puro. Sin dependencias, sin conexión, sin fuentes externas.</span>
+      </div>
+    </div>
+  </aside>
+  <div class="doc-scrim" id="doc-scrim"></div>
+
+  <div class="doc-shell">
+    <!-- ================= Barra superior ================= -->
+    <header class="doc-top">
+      <button type="button" class="doc-menu" id="doc-menu" aria-label="Abrir secciones" aria-expanded="false" aria-controls="doc-side"><span data-i="menu" data-s="18"></span></button>
+      <div class="doc-top-t">
+        <strong>WJ Logistic</strong><span class="sep">/</span>
+        <span class="doc-crumb" id="doc-crumb">UI Kit</span>
+      </div>
+      <div class="doc-top-actions">
+        <span class="ver">v0.2 · 26/12/2026</span>
+        <a class="btn ghost sm" href="../app-conductor/index.html"><span data-i="truck" data-s="14"></span> App del conductor</a>
+        <a class="btn ghost sm" href="../panel-coordinador/index.html"><span data-i="window" data-s="14"></span> Panel</a>
+      </div>
+    </header>
+
+    <main class="doc-main" id="main" tabindex="-1">
+      <!-- ================= Portada ================= -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-brand">
+          <div class="hero-logo" aria-hidden="true">WJ</div>
+          <span>WJ Logistic · Sistema de diseño</span>
+        </div>
+        <h1 id="hero-title">Una sola identidad para la app del conductor y el panel del coordinador.</h1>
+        <p>Tokens, componentes y patrones listos para copiar: azul marino y ámbar, lenguaje cercano, toque grande en el celular y foco visible en el escritorio. Tomado de los mockups aprobados el 26/12/2026 para mantener continuidad.</p>
+        <div class="hero-meta">
+          <span><span data-i="check" data-s="13"></span> HTML, CSS y JS puro</span>
+          <span><span data-i="check" data-s="13"></span> Sin librerías ni fuentes externas</span>
+          <span><span data-i="check" data-s="13"></span> Funciona sin conexión</span>
+          <span><span data-i="check" data-s="13"></span> 8 decisiones cerradas aplicadas</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn amber" href="#botones"><span data-i="layers" data-s="15"></span> Explorar componentes</a>
+          <a class="btn ghost-dark" href="#color"><span data-i="droplet" data-s="15"></span> Ver paleta</a>
+          <button type="button" class="btn ghost-dark" data-copy-el="#tokens-code" data-copy-msg="Tokens CSS copiados"><span data-i="copy" data-s="15"></span> Copiar tokens CSS</button>
+        </div>
+      </section>
+
+      <!-- ================= Índice ================= -->
+      <nav class="doc-toc" aria-label="Contenido del UI kit">
+        <a class="toc-card" href="#marca">
+          <span class="toc-ic tint-amber"><span data-i="droplet" data-s="16"></span></span>
+          <b>Fundamentos</b>
+          <span>Marca, color, tipografía, espaciado, iconos y accesibilidad.</span>
+        </a>
+        <a class="toc-card" href="#botones">
+          <span class="toc-ic tint-blue"><span data-i="layers" data-s="16"></span></span>
+          <b>Componentes</b>
+          <span>Botones, pills, KPIs, tarjetas, tablas, formularios, modal, toast, sincronización, navegación y mapa.</span>
+        </a>
+        <a class="toc-card" href="#microcopy">
+          <span class="toc-ic tint-green"><span data-i="message" data-s="16"></span></span>
+          <b>Patrones de contenido</b>
+          <span>Voseo en la app, lenguaje neutro en el panel, errores que dicen qué hacer y dinero completo.</span>
+        </a>
+        <a class="toc-card" href="#handoff">
+          <span class="toc-ic tint-violet"><span data-i="code" data-s="16"></span></span>
+          <b>Cómo usarlo</b>
+          <span>Archivos, orden de carga, reglas de oro y enlaces a los dos mockups.</span>
+        </a>
+      </nav>
+
+      <!-- ================= 1. Marca y logo ================= -->
+      <section class="doc-sec" id="marca">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 01</span>
+          <h2>Marca y logo</h2>
+          <p>El logo es un monograma <b>WJ</b> en ámbar sobre azul marino. Se usa igual en la barra lateral del panel, en la cabecera de la app y en las portadas de documentación. No se redibuja ni se cambia de color.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="shield" data-s="14"></span> Aplicaciones del logo</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="brand"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b grid2">
+            <div>
+              <div class="demo-sub">Sobre azul marino · barra lateral y cabecera</div>
+              <div class="brand-on-navy">
+                <div class="brand-lock">
+                  <div class="logo-tile lg" aria-hidden="true">WJ</div>
+                  <div><strong>WJ Logistic</strong><span>Panel del coordinador</span></div>
+                </div>
+                <div class="brand-lock">
+                  <div class="logo-tile" aria-hidden="true">WJ</div>
+                  <div><strong>WJ Logistic</strong><span>UI Kit · v0.2</span></div>
+                </div>
+                <div class="brand-lock app-head-mock">
+                  <div class="logo-tile sm" aria-hidden="true">WJ</div>
+                  <div><strong>Hola, Andrés</strong><span>Ruta Norte 1 · van KLX 482</span></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="demo-sub">Sobre fondo claro · documentación y correo</div>
+              <div class="brand-on-light">
+                <div class="brand-lock dark-txt">
+                  <div class="logo-tile lg" aria-hidden="true">WJ</div>
+                  <div><strong>WJ Logistic</strong><span>Reparto urbano · Valle de Aburrá</span></div>
+                </div>
+                <div class="brand-lock dark-txt">
+                  <div class="logo-tile" aria-hidden="true">WJ</div>
+                  <div><strong>WJ Logistic</strong><span>UI Kit · v0.2</span></div>
+                </div>
+                <div class="brand-tags">
+                  <span class="pill gray sm">Mínimo 28 px</span>
+                  <span class="pill gray sm">Radio del bloque: 22 % del lado</span>
+                  <span class="pill gray sm">Sin sombras duras</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Sí</div>
+                <div class="dd-b"><ul>
+                  <li>Monograma <b>WJ</b> en mayúsculas, peso 900, sobre bloque degradado <code>#fbbf24 → #f59e0b</code>.</li>
+                  <li>Texto <code>#3b2503</code> sobre el ámbar; nombre <b>WJ Logistic</b> en blanco sobre azul marino.</li>
+                  <li>Bloque de 34–42 px con radio 10–12 px en cabeceras; espacio libre mínimo de un cuarto del bloque.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no">
+                <div class="dd-h"><span data-i="x" data-s="14"></span> No</div>
+                <div class="dd-b"><ul>
+                  <li>Deformar, rotar o sombrear el bloque; cambiar el degradado por colores ajenos a la paleta.</li>
+                  <li>Poner el monograma ámbar sobre blanco sin el bloque (no se lee).</li>
+                  <li>Usar el logo como ícono genérico de la app del conductor: allí manda la marca de la empresa, no el monograma.</li>
+                </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. Color ================= -->
+      <section class="doc-sec" id="color">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 02</span>
+          <h2>Color</h2>
+          <p>Azul marino <code>#0b1730</code> como base de marca y ámbar <code>#f59e0b</code> como acento. Los colores semánticos siempre van acompañados de texto o icono. Clic en cualquier muestra para copiar el hexadecimal.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="droplet" data-s="14"></span> Tokens de color</span>
+            <span class="demo-note">Contraste calculado sobre blanco para los tokens de texto</span>
+          </div>
+          <div class="demo-b">
+            <div id="swatches"></div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Regla de color: el significado es el mismo en toda la app</div>
+            <div class="rule-grid">
+              <div class="rule-card green">
+                <div class="rc-top"><span class="rc-ic"><span data-i="check" data-s="16"></span></span><b>Verde = hecho</b></div>
+                <p>Entregada, validada, aprobada, activa. El estado llegó a su fin sin pendientes.</p>
+              </div>
+              <div class="rule-card blue">
+                <div class="rc-top"><span class="rc-ic"><span data-i="route" data-s="16"></span></span><b>Azul = propuesta o en curso</b></div>
+                <p>Ruta en curso, ruta propuesta por el optimizador, información y foco.</p>
+              </div>
+              <div class="rule-card amber">
+                <div class="rc-top"><span class="rc-ic"><span data-i="clock" data-s="16"></span></span><b>Ámbar = pendiente o advertencia</b></div>
+                <p>Cerrada pendiente de rendición, pendiente, en taller, alertas suaves.</p>
+              </div>
+              <div class="rule-card red">
+                <div class="rc-top"><span class="rc-ic"><span data-i="alert" data-s="16"></span></span><b>Rojo = problema</b></div>
+                <p>No entregada, observada, descuadre, error de validación. Pide acción.</p>
+              </div>
+            </div>
+            <div class="alert-box blue mt16" style="margin-bottom:0">
+              <span data-i="eye" data-s="16"></span>
+              <div><b>Nunca solo el color.</b> Cada estado lleva texto y, cuando ayuda, icono o punto. La misma regla aplica a gráficas y marcadores del mapa: van numerados.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. Tipografía ================= -->
+      <section class="doc-sec" id="tipografia">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 03</span>
+          <h2>Tipografía</h2>
+          <p>Fuente del sistema (<code>system-ui, -apple-system, "Segoe UI", Roboto, sans-serif</code>): carga instantánea, se ve bien en cualquier teléfono y no depende de internet. Escala de 11 a 28 px, pesos 500 a 800 y números tabulares para dinero y contadores.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="type" data-s="14"></span> Escala tipográfica</span>
+            <span class="demo-note">Tamaño en px · peso · interletrado</span>
+          </div>
+          <div class="demo-b">
+            <div class="type-list">
+              <div class="type-row">
+                <div class="type-meta"><b>KPI</b>28 px · 800 · -0.02em</div>
+                <div class="type-spec" style="font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15">$ 2.485.000</div>
+                <div class="type-use">Valor principal de una tarjeta KPI</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Título de pantalla</b>22 px · 800 · -0.02em</div>
+                <div class="type-spec" style="font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Rutas del día</div>
+                <div class="type-use">Encabezado de pantalla en app y panel</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Subtítulo</b>18 px · 800 · -0.01em</div>
+                <div class="type-spec" style="font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25">Monto cobrado</div>
+                <div class="type-use">Secciones dentro de una pantalla</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Título de tarjeta</b>16 px · 800</div>
+                <div class="type-spec" style="font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3">Resumen de la ruta</div>
+                <div class="type-use">Cabecera de tarjeta y de modal</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Base app</b>15 px · 600</div>
+                <div class="type-spec" style="font-size:15px;font-weight:600;line-height:1.4">Tienda La Esquina</div>
+                <div class="type-use">Texto principal en el teléfono</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Base panel</b>14 px · 500</div>
+                <div class="type-spec" style="font-size:14px;font-weight:500;line-height:1.5">Cuerpo de texto y celdas del panel</div>
+                <div class="type-use">Contenido general en escritorio</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Small</b>13 px · 700</div>
+                <div class="type-spec" style="font-size:13px;font-weight:700;line-height:1.45">Andrés Pérez · van KLX 482</div>
+                <div class="type-use">Botones, nombres en listas</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Tiny</b>12 px · 600</div>
+                <div class="type-spec" style="font-size:12px;font-weight:600;line-height:1.45">Cra 43A # 1-50 · El Poblado</div>
+                <div class="type-use">Texto secundario, ayudas, tablas</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Micro</b>11 px · 800 · mayúsculas</div>
+                <div class="type-spec" style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;color:var(--muted)">Pendiente de rendir</div>
+                <div class="type-use">Etiquetas de KPI, encabezados de tabla</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Micro mínima</b>10,5 px · 800</div>
+                <div class="type-spec" style="font-size:10.5px;font-weight:800;letter-spacing:.05em;line-height:1.4">ENTREGADA · COBRADO · SIGUIENTE</div>
+                <div class="type-use">Solo etiquetas dentro de pills y tarjetas de parada</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="doc-flex">
+              <div class="doc-col">
+                <div class="demo-sub">Pesos</div>
+                <div class="weight-row">
+                  <div class="weight-chip"><b style="font-weight:500">Medio</b><span>500 · cuerpo y ayudas</span></div>
+                  <div class="weight-chip"><b style="font-weight:600">Semifuerte</b><span>600 · nombres, botones suaves</span></div>
+                  <div class="weight-chip"><b style="font-weight:700">Fuerte</b><span>700 · botones, cifras</span></div>
+                  <div class="weight-chip"><b style="font-weight:800">Extra</b><span>800 · títulos y KPI</span></div>
+                </div>
+                <div class="alert-box amber" style="margin-bottom:0">
+                  <span data-i="info" data-s="16"></span>
+                  <div>Los pesos <code>750</code> y <code>650</code> existen en los mockups para botones y textos intermedios en pantallas con <code>system-ui</code>; se permiten, pero la escala documentada es 500, 600, 700 y 800.</div>
+                </div>
+              </div>
+              <div class="doc-col">
+                <div class="demo-sub">Números tabulares</div>
+                <div class="pcard">
+                  <div class="calc">
+                    <div class="num-demo">
+                      <span class="num-h">Sin tabulares</span><span class="num-h">Con tabulares</span>
+                      <span class="bad">$ 1.111.111</span><span class="good">$ 1.111.111</span>
+                      <span class="bad">$ 8.888.888</span><span class="good">$ 8.888.888</span>
+                      <span class="bad">17 / 20</span><span class="good">17 / 20</span>
+                    </div>
+                  </div>
+                  <div class="hint" style="margin:0 16px 14px"><span data-i="info" data-s="14"></span>Usa <code>font-variant-numeric: tabular-nums</code> en dinero, contadores, horas y odómetros para que las cifras no bailen al actualizarse.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. Espaciado, radios y sombras ================= -->
+      <section class="doc-sec" id="espaciado">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 04</span>
+          <h2>Espaciado, radios y sombras</h2>
+          <p>Todo el espaciado es múltiplo de 4: de 4 a 32 px. Los radios comunican jerarquía (control, tarjeta interna, tarjeta, pill) y las sombras son suaves: separan sin ensuciar.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="layers" data-s="14"></span> Escala de espaciado</span>
+          </div>
+          <div class="demo-b">
+            <div class="space-row">
+              <div class="space-it"><div class="space-bar" style="width:28px;height:4px"></div><code>4 · --s1</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:8px"></div><code>8 · --s2</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:12px"></div><code>12 · --s3</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:16px"></div><code>16 · --s4</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:20px"></div><code>20 · --s5</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:24px"></div><code>24 · --s6</code></div>
+              <div class="space-it"><div class="space-bar" style="width:28px;height:32px"></div><code>32 · --s8</code></div>
+            </div>
+            <div class="divider"></div>
+            <div class="demo-sub">Dónde se usa cada paso</div>
+            <div class="legend-inline">
+              <span class="pill gray sm">4 · entre icono y texto</span>
+              <span class="pill gray sm">8 · entre botones</span>
+              <span class="pill gray sm">12 · padding de tarjetas KPI</span>
+              <span class="pill gray sm">16 · padding de tarjetas</span>
+              <span class="pill gray sm">24 · separación entre bloques</span>
+              <span class="pill gray sm">32 · padding de portada y secciones</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="layers" data-s="14"></span> Radios</span>
+          </div>
+          <div class="demo-b tint">
+            <div class="radius-row">
+              <div class="radius-box" style="border-radius:8px"><b>8 px</b>Controles pequeños</div>
+              <div class="radius-box" style="border-radius:10px"><b>10 px</b>Botones e inputs</div>
+              <div class="radius-box" style="border-radius:12px"><b>12 px</b>Tarjetas internas</div>
+              <div class="radius-box" style="border-radius:14px"><b>14 px</b>Tarjetas</div>
+              <div class="radius-box" style="border-radius:22px 22px 0 0;height:58px"><b>22 px</b>Hoja móvil</div>
+              <div class="radius-box" style="border-radius:999px"><b>999 px</b>Pills y chips</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="layers" data-s="14"></span> Sombras y foco</span>
+            <span class="demo-note">Variables <code>--sh-1</code>, <code>--sh-2</code>, <code>--sh-3</code> y <code>--ring</code></span>
+          </div>
+          <div class="demo-b">
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow:var(--sh-1)"><b>sh-1</b>Reposo · tarjetas</div>
+              <div class="shadow-box" style="box-shadow:var(--sh-2);margin-left:6px;margin-right:6px"><b>sh-2</b>Hover · tarjetas clicables</div>
+              <div class="shadow-box" style="box-shadow:var(--sh-3)"><b>sh-3</b>Toast y flotantes</div>
+              <div class="shadow-box" style="box-shadow:0 26px 70px rgba(11,23,48,.36)"><b>Modal</b>Overlay centrado</div>
+              <div class="shadow-box" style="box-shadow:0 0 0 3px rgba(37,99,235,.28);border-color:var(--blue)"><b>Foco</b>Anillo azul de 3 px</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. Iconografía ================= -->
+      <section class="doc-sec" id="iconografia">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 05</span>
+          <h2>Iconografía</h2>
+          <p>SVG inline propios, sin librerías externas ni fuentes de iconos. Todos parten de una cuadrícula de 24 × 24, trazo redondeado de 1,8–2 px y color <code>currentColor</code>. Clic en un icono para copiar su nombre.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="grid" data-s="14"></span> Tamaños</span>
+            <span class="demo-note">14 · dentro de pills y metadatos &nbsp;|&nbsp; 16 · botones y listas &nbsp;|&nbsp; 18 · navegación &nbsp;|&nbsp; 20 · encabezados</span>
+          </div>
+          <div class="demo-b">
+            <div class="icon-sizes">
+              <div class="icon-size"><span data-i="truck" data-s="14"></span><span>14 px</span></div>
+              <div class="icon-size"><span data-i="truck" data-s="16"></span><span>16 px</span></div>
+              <div class="icon-size"><span data-i="truck" data-s="18"></span><span>18 px</span></div>
+              <div class="icon-size"><span data-i="truck" data-s="20"></span><span>20 px</span></div>
+              <div class="icon-size" style="color:var(--green)"><span data-i="check" data-s="20"></span><span>Éxito</span></div>
+              <div class="icon-size" style="color:var(--amber-d)"><span data-i="clock" data-s="20"></span><span>Pendiente</span></div>
+              <div class="icon-size" style="color:var(--red)"><span data-i="alert" data-s="20"></span><span>Problema</span></div>
+              <div class="icon-size" style="color:var(--blue)"><span data-i="route" data-s="20"></span><span>Propuesta</span></div>
+            </div>
+          </div>
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="copy" data-s="14"></span> Catálogo <span class="pill gray sm" id="icon-count">—</span></span>
+            <span class="demo-note">Hereda el color del texto · <code>aria-hidden="true"</code> · nunca es el único indicador</span>
+          </div>
+          <div class="demo-b">
+            <div class="icon-grid" id="icon-grid"></div>
+          </div>
+          <div class="demo-b tint">
+            <div class="alert-box blue" style="margin-bottom:0">
+              <span data-i="code" data-s="16"></span>
+              <div><b>Uso:</b> <code>I('truck', 18)</code> devuelve el SVG con <code>class="ic"</code>. Los iconos viven en <code>icons.js</code>; si falta uno, se agrega ahí con el mismo trazo y cuadrícula, nunca se instala una librería.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. Accesibilidad y movimiento ================= -->
+      <section class="doc-sec" id="accesibilidad">
+        <header class="sec-head">
+          <span class="sec-kicker">Fundamentos · 06</span>
+          <h2>Accesibilidad y movimiento</h2>
+          <p>El conductor usa la app de pie, con una mano y a veces con sol; el coordinador la usa todo el día con teclado y mouse. Las reglas son las mismas para los dos.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="eye" data-s="14"></span> Toque mínimo 44 × 44 px en móvil</span>
+          </div>
+          <div class="demo-b">
+            <div class="touch-demo" style="padding-bottom:22px">
+              <div class="touch-it">
+                <div class="touch-ok"><span data-i="check" data-s="20"></span></div>
+                <small><b>Correcto.</b> Botón de 44 px o más: se acierta con guantes o con prisa.</small>
+              </div>
+              <div class="touch-it">
+                <div class="touch-no"><span data-i="x" data-s="16"></span></div>
+                <small><b>Incorrecto.</b> 28 px solo sirve para controles de escritorio con mouse.</small>
+              </div>
+              <div class="touch-it">
+                <button type="button" class="icon-btn touch round" aria-label="Llamar al cliente"><span data-i="phone" data-s="18"></span></button>
+                <small>Icono de 44 px en la app: botón redondo con borde.</small>
+              </div>
+              <div class="touch-it">
+                <button type="button" class="icon-btn" aria-label="Ver detalle"><span data-i="eye" data-s="16"></span></button>
+                <small>Icono de 32 px en el panel: acciones de tabla.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="eye" data-s="14"></span> Foco visible en web</span>
+            <span class="demo-note">Prueba con Tab: el anillo azul de 2 px con separación de 2 px sigue al elemento enfocado</span>
+          </div>
+          <div class="demo-b">
+            <div class="focus-demo">
+              <button type="button" class="btn primary demo-focus">Botón con foco</button>
+              <a href="#accesibilidad" class="demo-focus-link">Enlace con foco</a>
+              <input class="input demo-focus" style="max-width:190px" value="Campo con foco" aria-label="Campo con foco">
+              <button type="button" class="btn ghost">Pruébame con Tab</button>
+            </div>
+            <div class="divider"></div>
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Qué hacemos</div>
+                <div class="dd-b"><ul>
+                  <li><b>Foco:</b> <code>outline: 2px solid var(--navy3); outline-offset: 2px</code> en <code>:focus-visible</code>; los campos muestran borde azul y anillo de 3 px.</li>
+                  <li><b>Contraste:</b> texto normal ≥ 4,5:1 y texto grande ≥ 3:1 sobre su fondo (ver ratios en la paleta).</li>
+                  <li><b>Color + texto + icono:</b> ningún estado se distingue solo por color; el punto <code>.pdot</code> acompaña a la palabra.</li>
+                  <li><b>Teclado:</b> todo es <code>button</code> o <code>a</code>; Escape cierra modal y menú; el modal atrapa el foco y lo devuelve al cerrar.</li>
+                  <li><b>Anuncios:</b> <code>role="status"</code> para toast y sincronización; <code>role="alert"</code> para errores de campo.</li>
+                  <li><b>Etiquetas:</b> cada campo tiene <code>label</code> visible, <code>aria-describedby</code> para ayuda/error y <code>aria-invalid</code> cuando falla.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no">
+                <div class="dd-h"><span data-i="x" data-s="14"></span> Qué evitamos</div>
+                <div class="dd-b"><ul>
+                  <li>Quitar el foco con <code>outline: none</code> sin reemplazarlo.</li>
+                  <li>Botones de solo icono sin <code>aria-label</code>.</li>
+                  <li>Texto gris claro sobre blanco para información importante (<code>--muted2</code> solo es apoyo).</li>
+                  <li>Mensajes como “Error de validación” o “Datos incorrectos”: siempre decir qué pasó y qué hacer.</li>
+                  <li>Animaciones de más de 0,3 s en flujos de trabajo; con <code>prefers-reduced-motion</code> todo queda en 0,01 ms.</li>
+                </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7. Botones ================= -->
+      <section class="doc-sec" id="botones">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 07</span>
+          <h2>Botones</h2>
+          <p>Un solo botón primario por pantalla. El color dice qué pasa (azul marino = acción principal, verde = confirmar, rojo = algo delicado) y el texto dice exactamente qué hace. En el celular, la acción principal va a lo ancho y con mínimo 44 px de alto.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="arrowRight" data-s="14"></span> Variantes</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="btnPrimary"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b col">
+            <div>
+              <div class="demo-sub">Panel · escritorio</div>
+              <div class="grid-buttons">
+                <button type="button" class="btn primary"><span data-i="check" data-s="15"></span> Guardar cierre</button>
+                <button type="button" class="btn green"><span data-i="check" data-s="15"></span> Registrar entrega</button>
+                <button type="button" class="btn ghost"><span data-i="eye" data-s="15"></span> Ver ruta</button>
+                <button type="button" class="btn soft"><span data-i="rotate" data-s="15"></span> Restaurar orden</button>
+                <button type="button" class="btn danger-soft"><span data-i="alert" data-s="15"></span> Observar cierre</button>
+                <button type="button" class="btn text">Ver historial</button>
+                <button type="button" class="btn orange"><span data-i="clock" data-s="15"></span> Dejar pendiente</button>
+                <button type="button" class="btn danger"><span data-i="trash" data-s="15"></span> Eliminar</button>
+              </div>
+            </div>
+            <div class="divider" style="margin:2px 0"></div>
+            <div>
+              <div class="demo-sub">App del conductor · táctil (mínimo 44 px de alto)</div>
+              <div class="grid-buttons">
+                <button type="button" class="btn primary touch"><span data-i="arrowLeft" data-s="16"></span> Volver a la ruta</button>
+                <button type="button" class="btn ghost touch">Llamar al cliente</button>
+                <button type="button" class="btn green touch"><span data-i="camera" data-s="16"></span> Tomar foto</button>
+                <button type="button" class="btn danger touch"><span data-i="x" data-s="16"></span> No entregado</button>
+                <button type="button" class="btn soft touch"><span data-i="note" data-s="16"></span> Agregar nota</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:14px">
+                <div style="flex:1;min-width:220px;max-width:320px">
+                  <button type="button" class="btn green block"><span data-i="check" data-s="17"></span> Confirmar entrega</button>
+                  <div class="phone-cap" style="text-align:left;margin-top:5px">Bloque: ancho completo, 46 px de alto</div>
+                </div>
+                <div style="flex:1;min-width:220px;max-width:320px">
+                  <button type="button" class="btn ghost block">Cancelar</button>
+                  <div class="phone-cap" style="text-align:left;margin-top:5px">Acción secundaria del mismo ancho</div>
+                </div>
+              </div>
+            </div>
+            <div class="divider" style="margin:2px 0"></div>
+            <div>
+              <div class="demo-sub">Tamaños, iconos y enlaces</div>
+              <div class="grid-buttons">
+                <button type="button" class="btn primary sm"><span data-i="plus" data-s="13"></span> Nuevo cliente</button>
+                <button type="button" class="btn primary">Tamaño normal</button>
+                <button type="button" class="btn primary touch">Tamaño táctil</button>
+                <button type="button" class="icon-btn" aria-label="Ver detalle"><span data-i="eye" data-s="16"></span></button>
+                <button type="button" class="icon-btn" aria-label="Editar"><span data-i="edit" data-s="16"></span></button>
+                <button type="button" class="icon-btn danger" aria-label="Eliminar"><span data-i="trash" data-s="16"></span></button>
+                <button type="button" class="icon-btn touch round" aria-label="Llamar"><span data-i="phone" data-s="18"></span></button>
+                <button type="button" class="back-btn" aria-label="Volver"><span data-i="arrowLeft" data-s="17"></span></button>
+                <button type="button" class="link-inline">Ver comprobante</button>
+                <button type="button" class="back-link"><span data-i="arrowLeft" data-s="14"></span> Volver a rutas</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b dark">
+            <div class="demo-sub" style="color:#93a7c4">Sobre fondo oscuro</div>
+            <div class="grid-buttons">
+              <button type="button" class="btn amber"><span data-i="check" data-s="15"></span> Aprobar carga</button>
+              <button type="button" class="btn ghost-dark">Ver ticket</button>
+              <button type="button" class="btn ghost-dark"><span data-i="external" data-s="14"></span> Abrir en Maps</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="refresh" data-s="14"></span> Estados</span>
+            <span class="demo-note">Hover, activo y foco se muestran forzados aquí; en la app ocurren solos</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="btnStates"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b">
+            <div class="state-table">
+              <div class="state-cell"><small>Normal</small><button type="button" class="btn primary">Aprobar</button></div>
+              <div class="state-cell"><small>Hover</small><button type="button" class="btn primary is-hover" tabindex="-1">Aprobar</button></div>
+              <div class="state-cell"><small>Activo</small><button type="button" class="btn primary is-active" tabindex="-1">Aprobar</button></div>
+              <div class="state-cell"><small>Deshabilitado</small><button type="button" class="btn primary" disabled>Aprobar</button></div>
+              <div class="state-cell"><small>Cargando</small><button type="button" class="btn primary" aria-busy="true"><span class="spinner" aria-hidden="true"></span> Guardando…</button></div>
+            </div>
+            <div class="divider"></div>
+            <div class="state-table">
+              <div class="state-cell"><small>Normal</small><button type="button" class="btn green">Entregar</button></div>
+              <div class="state-cell"><small>Hover</small><button type="button" class="btn green is-hover" tabindex="-1">Entregar</button></div>
+              <div class="state-cell"><small>Activo</small><button type="button" class="btn green is-active" tabindex="-1">Entregar</button></div>
+              <div class="state-cell"><small>Deshabilitado</small><button type="button" class="btn green" disabled>Entregar</button></div>
+              <div class="state-cell"><small>Cargando</small><button type="button" class="btn green" aria-busy="true"><span class="spinner" aria-hidden="true"></span> Guardando…</button></div>
+            </div>
+            <div class="alert-box blue mt16" style="margin-bottom:0">
+              <span data-i="info" data-s="16"></span>
+              <div><b>Reglas:</b> el botón deshabilitado no explica por sí solo: al lado o debajo va el motivo (“Sin señal: se sube cuando vuelva”). Mientras carga, conserva el ancho para que el layout no salte y bloquea el doble toque. <code>:active</code> baja 1 px como respuesta táctil.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8. Pills y etiquetas ================= -->
+      <section class="doc-sec" id="pills">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 08</span>
+          <h2>Pills y etiquetas</h2>
+          <p>Los estados del negocio se muestran siempre con la misma pill: color + texto y, cuando aclara, un icono o punto. Así “Cerrada” nunca se confunde con “Validada”.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="tag" data-s="14"></span> Estados del negocio</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="pills"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b">
+            <div class="pill-rows">
+              <div class="pill-row"><span class="pill-row-lab">Ruta</span>
+                <span class="pill gray"><span class="pdot"></span>Planificada</span>
+                <span class="pill blue"><span class="pdot"></span>En curso</span>
+                <span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span>
+                <span class="pill green"><span class="pdot"></span>Validada</span>
+                <span class="pill red"><span class="pdot"></span>Observada</span>
+              </div>
+              <div class="pill-row"><span class="pill-row-lab">Parada</span>
+                <span class="pill green"><span data-i="check" data-s="12"></span> Entregada</span>
+                <span class="pill gray"><span data-i="clock" data-s="12"></span> Pendiente</span>
+                <span class="pill red"><span data-i="x" data-s="12"></span> No entregada</span>
+                <span class="pill amber sm"><span data-i="lock" data-s="11"></span> Bloqueada</span>
+              </div>
+              <div class="pill-row"><span class="pill-row-lab">Combustible y gastos</span>
+                <span class="pill amber"><span class="pdot"></span>Pendiente</span>
+                <span class="pill green"><span data-i="check" data-s="12"></span> Aprobada</span>
+                <span class="pill red"><span class="pdot"></span>Observada</span>
+                <span class="pill green"><span data-i="cash" data-s="12"></span> Reembolsado</span>
+                <span class="pill violet"><span class="pdot"></span>Plata propia</span>
+              </div>
+              <div class="pill-row"><span class="pill-row-lab">Vehículo y documentos</span>
+                <span class="pill green"><span class="pdot"></span>Activa</span>
+                <span class="pill amber"><span data-i="wrench" data-s="12"></span> En taller</span>
+                <span class="pill gray"><span class="pdot"></span>Dada de baja</span>
+                <span class="pill red sm"><span data-i="alert" data-s="11"></span> SOAT vencido</span>
+                <span class="pill amber sm"><span data-i="clock" data-s="11"></span> Tecnomecánica por vencer</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="pill-rows">
+              <div class="pill-row"><span class="pill-row-lab">Placa y medios de cobro</span>
+                <span class="plate">KLX 482</span>
+                <span class="plate dark">WJT 903</span>
+                <button type="button" class="plate-btn" title="Copiar placa">KLX 482</button>
+                <span class="method-tag m-efectivo">Efectivo</span>
+                <span class="method-tag m-transferencia">Transferencia</span>
+                <span class="method-tag m-efectivo_caja">Efectivo de caja</span>
+                <span class="method-tag m-plata_propia">Plata propia</span>
+                <span class="method-tag m-tarjeta_empresa">Tarjeta empresa</span>
+                <span class="method-tag m-nomina">Nómina</span>
+              </div>
+              <div class="pill-row"><span class="pill-row-lab">Sincronización y contadores</span>
+                <span class="sync-chip on"><span data-i="wifi" data-s="12"></span> Sincronizada 17:42</span>
+                <span class="sync-chip off"><span data-i="wifiOff" data-s="12"></span> Sin señal · última sync 16:58</span>
+                <span class="nbadge-inline">3</span>
+                <span class="count-badge">2</span>
+                <span class="lock-pill"><span data-i="lock" data-s="11"></span> Cerrada</span>
+                <span class="opt-tag"><span data-i="route" data-s="11"></span> Optimizada −4,2 km</span>
+                <span class="next-tag">Siguiente</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="alert-box amber" style="margin-bottom:0">
+              <span data-i="alert" data-s="16"></span>
+              <div><b>Cerrada no es lo mismo que validada.</b> “Cerrada · pendiente de rendición” va en ámbar porque el conductor ya cerró pero el coordinador todavía debe recibir el efectivo y validar. Solo cuando eso ocurre pasa a “Validada” en verde.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 9. KPIs y estadísticas ================= -->
+      <section class="doc-sec" id="kpis">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 09</span>
+          <h2>KPIs y estadísticas</h2>
+          <p>La tarjeta KPI responde una pregunta en un vistazo: etiqueta arriba, valor grande en números tabulares, subtítulo con el contexto e icono con tinte. Si la tarjeta pide una acción (dinero pendiente de rendir), se resalta con borde ámbar.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="chart" data-s="14"></span> Cuatro KPIs del tablero</span>
+            <span class="demo-note">Rejilla de 4 columnas; pasa a 2 y luego a 1 en pantallas angostas</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="kpi"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b">
+            <div class="kpis k4">
+              <div class="kpi">
+                <div class="k-top"><div class="k-lab">Paradas entregadas</div><div class="k-ic tint-green"><span data-i="check" data-s="15"></span></div></div>
+                <div class="k-val">14<span class="k-of">/ 17</span></div>
+                <div class="k-sub">3 pendientes · 1 novedad abierta</div>
+              </div>
+              <div class="kpi">
+                <div class="k-top"><div class="k-lab">Recaudado del día</div><div class="k-ic tint-blue"><span data-i="cash" data-s="15"></span></div></div>
+                <div class="k-val sm">$ 2.485.000</div>
+                <div class="k-sub">Efectivo $ 1.645.000 · Transferencia $ 840.000</div>
+              </div>
+              <button type="button" class="kpi kpi-link kpi-hl" onclick="showToast('Abriendo la rendición de ayer (demo)', 'info')">
+                <div class="k-top"><div class="k-lab">Pendiente de rendir</div><div class="k-ic tint-amber"><span data-i="wallet" data-s="15"></span></div></div>
+                <div class="k-val sm">$ 1.240.000</div>
+                <div class="k-sub">1 ruta cerrada ayer · Andrés Pérez</div>
+              </button>
+              <div class="kpi">
+                <div class="k-top"><div class="k-lab">Novedades abiertas</div><div class="k-ic tint-red"><span data-i="alert" data-s="15"></span></div></div>
+                <div class="k-val">2</div>
+                <div class="k-sub">1 cliente cerrado · 1 dirección errada</div>
+              </div>
+            </div>
+            <div class="alert-box blue mt16" style="margin-bottom:0">
+              <span data-i="info" data-s="16"></span>
+              <div><b>Cuándo usar <code>.sm</code>:</b> el valor de 28 px es para contadores cortos (14/17, 2). Para montos largos en pesos, como <code>$ 2.485.000</code>, baja a 24 px con <code>.k-val.sm</code> para que no se desborde. La tarjeta resaltada es un <code>&lt;button&gt;</code> real: se enfoca y se activa con teclado.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="chart" data-s="14"></span> Tira de estadísticas de una ruta</span>
+            <span class="demo-note">Resumen compacto dentro de una tarjeta o debajo del título de la pantalla</span>
+          </div>
+          <div class="demo-b tint">
+            <div class="stat-strip">
+              <div class="stat"><span>Paradas</span><b>17</b><em>8 Norte · 9 Sur</em></div>
+              <div class="stat"><span>Entregadas</span><b>14</b><em>82 % de la ruta</em></div>
+              <div class="stat"><span>Pendientes</span><b>2</b><em>Van 3 y 7</em></div>
+              <div class="stat"><span>No entregadas</span><b>1</b><em>Cliente cerrado</em></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10. Tarjetas y cálculo ================= -->
+      <section class="doc-sec" id="tarjetas">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 10</span>
+          <h2>Tarjetas y cálculo</h2>
+          <p>La tarjeta (<code>.pcard</code>) agrupa una tarea: cabecera con título y herramientas, cuerpo y, si hay dinero, una columna de cálculo con líneas alineadas a la derecha en números tabulares y un total separado por línea discontinua.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="file" data-s="14"></span> Liquidación y rendición</span>
+            <span class="demo-note">Los montos siempre completos, con separador de miles y sin abreviaturas</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="pcard" style="margin:0">
+              <div class="pcard-h">
+                <div><h3>Liquidación de la ruta</h3><div class="sub">Ruta Norte 1 · vie 25 dic</div></div>
+                <div class="pcard-tools"><span class="pill amber"><span class="pdot"></span>Cerrada</span></div>
+              </div>
+              <div class="calc">
+                <div class="ln"><span>Recaudado en efectivo</span><b>$ 1.545.000</b></div>
+                <div class="ln sub"><span>Transferencias <em>no se rinden en efectivo</em></span><b>$ 840.000</b></div>
+                <div class="ln"><span>Gastos en efectivo<small>Combustible $ 60.000 · Peajes $ 35.000</small></span><b>− $ 95.000</b></div>
+                <div class="ln total"><span>Efectivo a rendir</span><b>$ 1.450.000</b></div>
+              </div>
+              <div class="hint" style="margin:0 16px 14px"><span data-i="info" data-s="14"></span>El efectivo se rinde <b>al día siguiente</b>. Al cerrar, el conductor declara lo que lleva; el coordinador registra lo recibido y valida u observa.</div>
+            </div>
+
+            <div class="doc-col">
+              <div class="pcard" style="margin:0">
+                <div class="pcard-h">
+                  <div><h3>Rendición recibida</h3><div class="sub">Registrada hoy 08:12 por Marta Ospina</div></div>
+                  <div class="pcard-tools"><button type="button" class="btn ghost sm" onclick="showToast('Abriendo historial de la rendición (demo)', 'info')"><span data-i="clock" data-s="13"></span> Historial</button></div>
+                </div>
+                <div class="person">
+                  <div class="avatar lg">AP</div>
+                  <div class="person-t"><b>Andrés Pérez</b><span>Ruta Norte 1 · van KLX 482</span></div>
+                  <span class="pill gray sm">RT-2504</span>
+                </div>
+                <div class="kv-list two">
+                  <div><span>Declarado</span><b>$ 1.450.000</b></div>
+                  <div><span>Recibido</span><b>$ 1.450.000</b></div>
+                  <div><span>Diferencia</span><b class="green-t">$ 0</b></div>
+                  <div><span>Estado</span><b><span class="pill green sm"><span class="pdot"></span>Validada</span></b></div>
+                </div>
+                <div class="rec-result ok" style="margin:0 16px 14px"><span data-i="check" data-s="15"></span><div><b>Todo cuadra.</b> Recibido completo: la ruta queda Validada.</div></div>
+              </div>
+              <div class="mini-grid">
+                <div class="mini"><span>Efectivo recaudado</span><b>$ 1.545.000</b></div>
+                <div class="mini"><span>Transferencias <em>· no se rinden</em></span><b>$ 840.000</b></div>
+                <div class="mini"><span>Gastos en efectivo</span><b>$ 95.000</b></div>
+                <div class="mini"><span>Plata propia <em>· reembolso</em></span><b>$ 60.000</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Avisos, progreso y estados vacíos</div>
+            <div class="doc-flex">
+              <div class="doc-col">
+                <div class="hint-box"><span data-i="info" data-s="16"></span><div>Una ruta por conductor y fecha: si ya existe una ruta ese día, el panel avisa antes de crear otra.</div></div>
+                <div class="progress" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="17" aria-label="Paradas entregadas"><i style="width:82%"></i></div>
+                <div class="progress warn" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Documentos por vencer"><i style="width:45%"></i></div>
+                <div class="progress green" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Sincronización completa"><i style="width:100%"></i></div>
+              </div>
+              <div class="doc-col">
+                <div class="pcard" style="margin:0">
+                  <div class="empty"><span data-i="file" data-s="22" style="color:var(--muted2)"></span><br><b style="color:#334155">No hay gastos registrados en esta ruta</b><br>Los gastos en efectivo que registre el conductor aparecen aquí.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 11. Tarjeta de parada ================= -->
+      <section class="doc-sec" id="parada">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 11</span>
+          <h2>Tarjeta de parada</h2>
+          <p>Es el componente más usado de la app: número de orden, cliente, dirección, monto esperado y estado. La siguiente parada se destaca con borde ámbar, fondo cálido y halo; las resueltas cambian el número por un icono. Toda la tarjeta es un solo botón de al menos 48 px de alto.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="pin" data-s="14"></span> Lista de paradas de la ruta</span>
+            <span class="demo-note">Clic en una tarjeta para probar la interacción</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="stopCard"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b grid2">
+            <div class="demo-phone">
+              <div class="phone-route-h">
+                <div><b>Ruta Norte 1</b><span>17 paradas · van KLX 482</span></div>
+                <span class="sync-pill off"><span data-i="wifiOff" data-s="11"></span> Sin señal</span>
+              </div>
+              <div class="stop-list">
+                <button type="button" class="stop-item" onclick="showToast('Parada 1 · Supermercado El Sol: entregada 09:22', 'info')">
+                  <div class="stop-ico done"><span data-i="check" data-s="15"></span></div>
+                  <div class="stop-main"><div class="stop-name">Supermercado El Sol</div><div class="stop-meta">Cra 48 # 26-70 · Guayabal</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 240.000</div><div class="stop-tag">Cobrado</div></div>
+                </button>
+                <button type="button" class="stop-item next" onclick="showToast('Abriendo parada 2 · Tienda La Esquina (demo)', 'info')">
+                  <div class="stop-num">2</div>
+                  <div class="stop-main"><div class="stop-name">Tienda La Esquina</div><div class="stop-meta">Cra 43A # 1-50 · El Poblado</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 185.000</div><div class="stop-tag next-tag">Siguiente</div></div>
+                </button>
+                <button type="button" class="stop-item" onclick="showToast('Parada 3 · Autoservicio La 80: pendiente', 'info')">
+                  <div class="stop-num">3</div>
+                  <div class="stop-main"><div class="stop-name">Autoservicio La 80</div><div class="stop-meta">Calle 80 # 45-12 · Robledo</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 210.000</div><div class="stop-tag">Pendiente</div></div>
+                </button>
+                <button type="button" class="stop-item" onclick="showToast('Parada 4 · Distribuidora Central: cobro con diferencia', 'info')">
+                  <div class="stop-ico done"><span data-i="check" data-s="15"></span></div>
+                  <div class="stop-main"><div class="stop-name">Distribuidora Central</div><div class="stop-meta">Cra 50 # 30-15 · Guayabal</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 310.000</div><div class="stop-tag red-t">Cobro con diferencia</div></div>
+                </button>
+                <button type="button" class="stop-item" onclick="showToast('Parada 5 · Minimercado San Juan: no entregada', 'warn')">
+                  <div class="stop-ico not"><span data-i="x" data-s="15"></span></div>
+                  <div class="stop-main"><div class="stop-name">Minimercado San Juan</div><div class="stop-meta">Cra 65 # 78-30 · Castilla</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 0</div><div class="stop-tag red-t">No entregada</div></div>
+                </button>
+                <button type="button" class="stop-item" aria-disabled="true" onclick="showToast('La ruta ya está cerrada: esta parada quedó bloqueada', 'warn')">
+                  <div class="stop-ico void"><span data-i="lock" data-s="13"></span></div>
+                  <div class="stop-main"><div class="stop-name">Tienda El Portal</div><div class="stop-meta">Cra 45 # 60-20 · Aranjuez</div></div>
+                  <div class="stop-right"><div class="stop-amt">$ 165.000</div><div class="stop-tag">Ruta cerrada</div></div>
+                </button>
+              </div>
+              <div class="phone-cap">6 de 17 paradas · el resto se desplaza dentro del teléfono</div>
+            </div>
+
+            <div class="doc-col">
+              <div class="pcard" style="margin:0">
+                <div class="pcard-h"><div><h3>Anatomía</h3><div class="sub">De izquierda a derecha</div></div></div>
+                <div class="kv-list">
+                  <div><span>Orden / estado</span><b>Círculo de 28 px: número gris, ámbar si es la siguiente; check verde, equis roja o candado si ya no se puede tocar</b></div>
+                  <div><span>Cliente</span><b>Nombre 12,8 px · 800, una sola línea con elipsis</b></div>
+                  <div><span>Dirección</span><b>11 px · gris, una línea con elipsis; incluye barrio</b></div>
+                  <div><span>Monto</span><b>Derecha, 12,5 px · 800, tabular: esperado si está pendiente, cobrado si se entregó</b></div>
+                  <div><span>Etiqueta</span><b>Debajo del monto: Siguiente (ámbar), Cobrado, Pendiente, Cobro con diferencia o No entregada (rojo)</b></div>
+                </div>
+              </div>
+              <div class="alert-box amber" style="margin:0">
+                <span data-i="alert" data-s="16"></span>
+                <div><b>La siguiente parada se ve sin leer.</b> Borde <code>#fcd34d</code>, fondo cálido y halo de 3 px, además del número en ámbar y la palabra “Siguiente”. Si se cambia el orden en el optimizador, esta marca se mueve sola.</div>
+              </div>
+              <div class="alert-box blue" style="margin:0">
+                <span data-i="info" data-s="16"></span>
+                <div><b>Diferencia de cobro:</b> cuando lo cobrado no coincide con lo esperado, la etiqueta se pinta en rojo y dice “Cobro con diferencia”. La app además exige foto del recibo (regla de evidencia).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 12. Tablas ================= -->
+      <section class="doc-sec" id="tablas">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 12</span>
+          <h2>Tablas</h2>
+          <p>La tabla del panel tiene encabezado pegajoso, filas de 48 px, números a la derecha y acciones al final. Bajo 760 px la misma información se muestra como tarjetas apiladas, sin scroll horizontal.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="grid" data-s="14"></span> Rutas del día y de ayer</span>
+            <div class="demo-tools">
+              <button type="button" class="btn ghost sm" data-force-cards="#tbl-demo" aria-pressed="false"><span data-i="layers" data-s="13"></span> Probar versión tarjetas</button>
+              <button type="button" class="btn ghost sm" data-code="table"><span data-i="code" data-s="13"></span> Ver código</button>
+            </div>
+          </div>
+          <div class="demo-b col" style="gap:12px">
+            <div class="search-box full" role="search">
+              <span data-i="search" data-s="15"></span>
+              <input type="search" id="search-demo" placeholder="Buscar por ruta, conductor, placa o estado…" aria-label="Buscar rutas en la tabla de ejemplo">
+            </div>
+
+            <div class="tbl-responsive" id="tbl-demo">
+              <div class="tbl-wrap demo-table-wrap demo-table-bleed">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Ruta</th>
+                      <th>Conductor</th>
+                      <th>Estado</th>
+                      <th class="num">Paradas</th>
+                      <th class="num">Recaudado</th>
+                      <th class="act">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="clickable" onclick="showToast('Abriendo Ruta Norte 1 (demo)', 'info')">
+                      <td><div class="t-main">Ruta Norte 1</div><div class="t-sub">RT-2601 · 26 dic</div></td>
+                      <td><div class="t-name">Andrés Pérez</div><div class="t-sub"><span class="plate">KLX 482</span></div></td>
+                      <td><span class="pill blue"><span class="pdot"></span>En curso</span></td>
+                      <td class="num">14 / 17</td>
+                      <td class="num t-strong">$ 1.240.000</td>
+                      <td class="act"><button type="button" class="btn ghost sm" onclick="event.stopPropagation()">Ver</button></td>
+                    </tr>
+                    <tr class="clickable row-next" onclick="showToast('Abriendo rendición de Ruta Norte 2 (demo)', 'info')">
+                      <td><div class="t-main">Ruta Norte 2</div><div class="t-sub">RT-2504 · 25 dic</div></td>
+                      <td><div class="t-name">Andrés Pérez</div><div class="t-sub"><span class="plate">KLX 482</span></div></td>
+                      <td><span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span></td>
+                      <td class="num">16 / 17</td>
+                      <td class="num t-strong">$ 1.450.000</td>
+                      <td class="act"><button type="button" class="btn primary sm" onclick="event.stopPropagation();showToast('Registrar recibido: $ 1.450.000 (demo)', 'ok')">Registrar recibido</button></td>
+                    </tr>
+                    <tr class="clickable" onclick="showToast('Abriendo Ruta Sur 1 (demo)', 'info')">
+                      <td><div class="t-main">Ruta Sur 1</div><div class="t-sub">RT-2602 · 26 dic</div></td>
+                      <td><div class="t-name">Carlos Restrepo</div><div class="t-sub"><span class="plate">WJT 903</span></div></td>
+                      <td><span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span></td>
+                      <td class="num">12 / 12</td>
+                      <td class="num t-strong">$ 980.000</td>
+                      <td class="act"><button type="button" class="btn ghost sm" onclick="event.stopPropagation()">Ver</button></td>
+                    </tr>
+                    <tr class="clickable" onclick="showToast('Abriendo Ruta Sur 2 (demo)', 'info')">
+                      <td><div class="t-main">Ruta Sur 2</div><div class="t-sub">RT-2505 · 25 dic</div></td>
+                      <td><div class="t-name">Marta Ospina</div><div class="t-sub"><span class="plate">HQR 617</span></div></td>
+                      <td><span class="pill red"><span class="pdot"></span>Observada</span></td>
+                      <td class="num">15 / 17</td>
+                      <td class="num t-strong">$ 890.000</td>
+                      <td class="act"><button type="button" class="btn ghost sm" onclick="event.stopPropagation();showToast('Revisar observación de Ruta Sur 2 (demo)', 'info')">Revisar</button></td>
+                    </tr>
+                    <tr class="clickable" onclick="showToast('Abriendo Ruta Occidente (demo)', 'info')">
+                      <td><div class="t-main">Ruta Occidente</div><div class="t-sub">RT-2503 · 25 dic</div></td>
+                      <td><div class="t-name">Diego Gómez</div><div class="t-sub"><span class="plate">KNP 240</span></div></td>
+                      <td><span class="pill green"><span class="pdot"></span>Validada</span></td>
+                      <td class="num">18 / 18</td>
+                      <td class="num t-strong">$ 2.100.000</td>
+                      <td class="act"><button type="button" class="btn ghost sm" onclick="event.stopPropagation()">Ver</button></td>
+                    </tr>
+                    <tr class="clickable" onclick="showToast('Abriendo Ruta Occidente 2 (demo)', 'info')">
+                      <td><div class="t-main">Ruta Occidente 2</div><div class="t-sub">RT-2603 · 28 dic</div></td>
+                      <td><div class="t-name">Sin asignar</div><div class="t-sub">Van por asignar</div></td>
+                      <td><span class="pill gray"><span class="pdot"></span>Planificada</span></td>
+                      <td class="num">0 / 14</td>
+                      <td class="num t-strong">$ 0</td>
+                      <td class="act"><button type="button" class="btn soft sm" onclick="event.stopPropagation()">Asignar</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty" id="tbl-empty" hidden>Ninguna ruta coincide con la búsqueda. Prueba con el nombre del conductor, la placa o el estado.</div>
+
+              <!-- Versión tarjetas: se muestra sola bajo 760 px o con el botón "Probar versión tarjetas" -->
+              <div class="rcards rcards-pad">
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Norte 1</b><span>RT-2601 · 26 dic</span></div><span class="pill blue"><span class="pdot"></span>En curso</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Andrés Pérez</b><span>Vehículo</span><b><span class="plate">KLX 482</span></b><span>Paradas</span><b>14 / 17</b><span>Recaudado</span><b>$ 1.240.000</b></div>
+                  <div class="rcard-f"><button type="button" class="btn ghost sm">Ver</button></div>
+                </div>
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Norte 2</b><span>RT-2504 · 25 dic</span></div><span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Andrés Pérez</b><span>Vehículo</span><b><span class="plate">KLX 482</span></b><span>Paradas</span><b>16 / 17</b><span>Recaudado</span><b>$ 1.450.000</b></div>
+                  <div class="rcard-f"><button type="button" class="btn primary sm">Registrar recibido</button></div>
+                </div>
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Sur 1</b><span>RT-2602 · 26 dic</span></div><span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Carlos Restrepo</b><span>Vehículo</span><b><span class="plate">WJT 903</span></b><span>Paradas</span><b>12 / 12</b><span>Recaudado</span><b>$ 980.000</b></div>
+                  <div class="rcard-f"><button type="button" class="btn ghost sm">Ver</button></div>
+                </div>
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Sur 2</b><span>RT-2505 · 25 dic</span></div><span class="pill red"><span class="pdot"></span>Observada</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Marta Ospina</b><span>Vehículo</span><b><span class="plate">HQR 617</span></b><span>Paradas</span><b>15 / 17</b><span>Recaudado</span><b>$ 890.000</b></div>
+                  <div class="rcard-f"><button type="button" class="btn ghost sm">Revisar</button></div>
+                </div>
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Occidente</b><span>RT-2503 · 25 dic</span></div><span class="pill green"><span class="pdot"></span>Validada</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Diego Gómez</b><span>Vehículo</span><b><span class="plate">KNP 240</span></b><span>Paradas</span><b>18 / 18</b><span>Recaudado</span><b>$ 2.100.000</b></div>
+                  <div class="rcard-f"><button type="button" class="btn ghost sm">Ver</button></div>
+                </div>
+                <div class="rcard">
+                  <div class="rcard-h"><div class="rcard-t"><b>Ruta Occidente 2</b><span>RT-2603 · 28 dic</span></div><span class="pill gray"><span class="pdot"></span>Planificada</span></div>
+                  <div class="rcard-kv"><span>Conductor</span><b>Sin asignar</b><span>Vehículo</span><b>Van por asignar</b><span>Paradas</span><b>0 / 14</b><span>Recaudado</span><b>$ 0</b></div>
+                  <div class="rcard-f"><button type="button" class="btn soft sm">Asignar</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="legend-inline">
+              <span><b>Progresión de paradas:</b></span>
+              <span class="inline-flex-center"><span class="snum done">1</span><span class="snum done">2</span><span class="snum next">3</span><span class="snum">4</span><span class="snum not">5</span></span>
+              <span class="pill gray sm"><span data-i="check" data-s="11"></span> Entregada</span>
+              <span class="pill amber sm"><span class="pdot"></span>Siguiente</span>
+              <span class="pill gray sm"><span class="pdot"></span>Pendiente</span>
+              <span class="pill gray sm"><span data-i="x" data-s="11"></span> No entregada</span>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="alert-box blue" style="margin-bottom:0">
+              <span data-i="info" data-s="16"></span>
+              <div><b>Comportamiento:</b> el encabezado queda pegajoso dentro del contenedor con scroll; la fila resaltada (<code>.row-next</code>) indica la rendición que toca recibir; el chevrón y el clic en la fila abren el detalle, y los botones de acción usan <code>event.stopPropagation()</code> para no abrir dos cosas. En táctil, las acciones miden 44 px.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 13. Formularios ================= -->
+      <section class="doc-sec" id="formularios">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 13</span>
+          <h2>Formularios</h2>
+          <p>La etiqueta va arriba, la ayuda debajo y el error reemplaza a la ayuda con texto en rojo que dice qué pasó y qué hacer. Los montos, galones, odómetros y el PIN usan teclado numérico (<code>inputmode</code>) y se formatean mientras se escriben.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="note" data-s="14"></span> Campo, error y monto en pesos</span>
+            <span class="demo-note">Prueba escribir en el teléfono y en el monto: la validación es real</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="field"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b grid2">
+            <form id="demo-field-form" class="doc-col" novalidate>
+              <div class="form-grid">
+                <div class="field span2">
+                  <label class="field-lab" for="f-nombre-demo">Nombre del cliente <span class="req">*</span></label>
+                  <input class="input" id="f-nombre-demo" type="text" value="Tienda La Esquina" autocomplete="off" aria-describedby="f-nombre-help">
+                  <span class="field-help" id="f-nombre-help">Como aparece en la factura del pedido.</span>
+                </div>
+                <div class="field">
+                  <label class="field-lab" for="f-tel-demo">Teléfono <span class="req">*</span></label>
+                  <input class="input has-error" id="f-tel-demo" type="tel" inputmode="tel" value="300 12" autocomplete="off" aria-invalid="true" aria-describedby="f-tel-demo-err">
+                  <span class="field-err show" id="f-tel-demo-err" role="alert"><span data-i="alert" data-s="14"></span><span>Faltan dígitos: el teléfono debe tener 10 dígitos (van 5).</span></span>
+                </div>
+                <div class="field">
+                  <label class="field-lab" for="f-zona-demo">Zona <span class="opt">(opcional)</span></label>
+                  <select class="select" id="f-zona-demo">
+                    <option>Norte</option><option>Occidente</option><option>Oriente</option><option>Sur</option>
+                  </select>
+                  <span class="field-help">Se usa para agrupar la ruta.</span>
+                </div>
+                <div class="field span2">
+                  <label class="field-lab" for="f-nota-demo">Nota para el conductor <span class="opt">(opcional)</span></label>
+                  <textarea class="input" id="f-nota-demo" rows="2" placeholder="Ej.: preguntar por el administrador antes de las 10 a. m."></textarea>
+                </div>
+              </div>
+              <div class="demo-row">
+                <button type="submit" class="btn primary"><span data-i="check" data-s="15"></span> Guardar cliente</button>
+                <button type="reset" class="btn ghost">Restablecer</button>
+              </div>
+            </form>
+
+            <div class="doc-col">
+              <div class="field">
+                <label class="field-lab" for="amt-demo">¿Cuánto te pagaron? <span class="req">*</span></label>
+                <div class="money-input">
+                  <span>$</span>
+                  <input type="text" id="amt-demo" inputmode="numeric" autocomplete="off" value="185.000" data-expected="185000" aria-describedby="amt-help amt-result">
+                </div>
+                <span class="field-help" id="amt-help">Monto esperado del pedido: <b>$ 185.000</b>. Escríbelo completo en pesos.</span>
+              </div>
+              <div class="rec-result ok" id="amt-result" role="status" aria-live="polite" style="margin:0"></div>
+              <button type="button" class="capture" id="amt-capture" onclick="showToast('Cámara abierta (demo): foto del recibo', 'info')">
+                <span class="c-ic"><span data-i="camera" data-s="18"></span></span>
+                <span class="grow"><span class="c-t">Foto del recibo</span><span class="c-s">Opcional si el monto coincide · obligatoria si cambia</span></span>
+                <span data-i="chevronRight" data-s="16" style="color:var(--muted2)"></span>
+              </button>
+              <div class="hint"><span data-i="info" data-s="14"></span>Cambia el monto (por ejemplo a <b>180.000</b>) y mira cómo la captura de foto pasa a ser obligatoria y el resultado cambia.</div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Otras variantes de campo</div>
+            <div class="demo-row" style="align-items:flex-end;gap:12px">
+              <div class="field" style="width:190px">
+                <label class="field-lab" for="mi-demo">Monto compacto</label>
+                <div class="money-input sm"><span>$</span><input type="text" id="mi-demo" inputmode="numeric" value="60.000" aria-label="Monto en pesos"></div>
+              </div>
+              <div class="field" style="width:150px">
+                <label class="field-lab" for="gal-demo">Galones</label>
+                <div class="unit-input"><input type="text" id="gal-demo" inputmode="decimal" value="8,5" aria-label="Galones"><span>gal</span></div>
+              </div>
+              <div class="field" style="width:170px">
+                <label class="field-lab" for="odo-demo">Odómetro</label>
+                <div class="input-suffix"><input class="input" id="odo-demo" inputmode="numeric" value="48.215" aria-label="Odómetro"><span class="suf">km</span></div>
+              </div>
+              <div class="field" style="width:170px">
+                <label class="field-lab" for="precio-demo">Precio por galón</label>
+                <div class="input-affix"><span class="affix">$</span><input class="input" id="precio-demo" inputmode="numeric" value="16.900" aria-label="Precio por galón"></div>
+              </div>
+              <div class="field" style="flex:1;min-width:190px">
+                <label class="field-lab" for="buscar-demo">Buscar</label>
+                <div class="search-box" style="max-width:none;min-width:0"><span data-i="search" data-s="15"></span><input type="search" id="buscar-demo" placeholder="Cliente, placa o pedido…"></div>
+              </div>
+              <div class="field" style="width:180px">
+                <label class="field-lab" for="dis-demo">Deshabilitado</label>
+                <input class="input" id="dis-demo" value="Se calcula solo" disabled>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="doc-flex">
+              <div class="doc-col">
+                <div class="demo-sub">Filtros en chips</div>
+                <div class="fchip-row demo-row">
+                  <button type="button" class="fchip active">Todos</button>
+                  <button type="button" class="fchip">Pendientes <span class="nbadge-inline">3</span></button>
+                  <button type="button" class="fchip">Entregadas</button>
+                  <button type="button" class="fchip">Novedades</button>
+                </div>
+                <div class="demo-sub mt8">Selector de unidad (mapa / lista)</div>
+                <div data-toggle-group class="seg-toggle" role="group" aria-label="Vista de la ruta">
+                  <button type="button" class="active"><span data-i="map" data-s="14"></span> Mapa</button>
+                  <button type="button"><span data-i="grid" data-s="14"></span> Lista</button>
+                </div>
+                <div class="demo-sub mt8">Etiqueta pequeña de selector</div>
+                <div class="demo-row" style="align-items:flex-end">
+                  <div class="sel-wrap"><label class="sel-lab" for="sel-demo">Conductor</label><select class="select sm" id="sel-demo"><option>Andrés Pérez</option><option>Carlos Restrepo</option></select></div>
+                  <div class="sel-wrap"><label class="sel-lab" for="sel-demo2">Vehículo</label><select class="select sm" id="sel-demo2"><option>KLX 482 · Renault Kangoo</option></select></div>
+                </div>
+              </div>
+              <div class="doc-col">
+                <div class="demo-sub">Pestañas con contenido</div>
+                <div data-tabgroup>
+                  <div class="seg-tabs" role="tablist" aria-label="Detalle de la ruta">
+                    <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-tab="res">Resumen</button>
+                    <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="par">Paradas</button>
+                    <button type="button" class="seg-tab" role="tab" aria-selected="false" data-tab="evi">Evidencias</button>
+                  </div>
+                  <div data-panel="res" style="padding-top:10px;font-size:12.5px;color:#334155">17 paradas · 14 entregadas · $ 2.485.000 recaudados.</div>
+                  <div data-panel="par" hidden style="padding-top:10px;font-size:12.5px;color:#334155">Ruta Norte 1 · Andrés Pérez · van KLX 482 · 3 pendientes.</div>
+                  <div data-panel="evi" hidden style="padding-top:10px;font-size:12.5px;color:#334155">12 fotos · 0 pendientes de subir · 1 comprobante de transferencia.</div>
+                </div>
+                <div class="demo-sub mt8">Hoja con selector de fechas</div>
+                <div class="demo-row">
+                  <span class="fchip active">Hoy · sáb 26</span>
+                  <span class="fchip">Ayer · vie 25</span>
+                  <span class="fchip">Mañana · lun 28</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="note" data-s="14"></span> App del conductor · entrega y cobro</span>
+            <span class="demo-note">Opciones de 44 px, una sola decisión por bloque</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="doc-col">
+              <div class="demo-sub">¿Se entregó?</div>
+              <div class="choice-grid">
+                <button type="button" class="sel-ok" data-sel="ok"><span data-i="check" data-s="16"></span> Sí, entregada</button>
+                <button type="button" data-sel="no"><span data-i="x" data-s="16"></span> No se pudo entregar</button>
+              </div>
+              <div class="demo-sub mt8">Medio de cobro</div>
+              <div class="choice-grid">
+                <button type="button" class="sel-mid" data-sel="mid"><span data-i="cash" data-s="16"></span> Efectivo</button>
+                <button type="button" data-sel="mid"><span data-i="bank" data-s="16"></span> Transferencia</button>
+              </div>
+              <div class="hint"><span data-i="info" data-s="14"></span>Solo existen dos medios de cobro: efectivo y transferencia. Con transferencia, el comprobante es obligatorio.</div>
+            </div>
+            <div class="doc-col">
+              <div class="demo-sub">Selector con búsqueda (asignar pedidos a una ruta)</div>
+              <div class="search-box full" style="max-width:none;margin-bottom:4px"><span data-i="search" data-s="15"></span><input type="search" placeholder="Buscar pedido o cliente…" aria-label="Buscar pedido"></div>
+              <div class="pick-list">
+                <div class="pick-row selected"><input type="checkbox" checked aria-label="Pedido 1042"><div class="pick-main"><b>Pedido 1042 · Tienda La Esquina</b><span>El Poblado · $ 185.000 · Efectivo</span></div><span class="method-tag m-efectivo">Efectivo</span></div>
+                <div class="pick-row selected"><input type="checkbox" checked aria-label="Pedido 1043"><div class="pick-main"><b>Pedido 1043 · Autoservicio La 80</b><span>Robledo · $ 210.000 · Transferencia</span></div><span class="method-tag m-transferencia">Transferencia</span></div>
+                <div class="pick-row"><input type="checkbox" aria-label="Pedido 1044"><div class="pick-main"><b>Pedido 1044 · Minimercado San Juan</b><span>Castilla · $ 165.000 · Efectivo</span></div><span class="method-tag m-efectivo">Efectivo</span></div>
+                <div class="pick-row"><input type="checkbox" aria-label="Pedido 1045"><div class="pick-main"><b>Pedido 1045 · Distribuidora Central</b><span>Guayabal · $ 310.000 · Efectivo</span></div><span class="method-tag m-efectivo">Efectivo</span></div>
+              </div>
+              <div class="field">
+                <label class="field-lab" for="obs-demo">Observación <span class="opt">(opcional)</span></label>
+                <textarea class="input" id="obs-demo" rows="2" placeholder="Ej.: entregar antes de las 11 a. m."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 14. Mensajes y resultados ================= -->
+      <section class="doc-sec" id="mensajes">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 14</span>
+          <h2>Mensajes y resultados</h2>
+          <p>Las alertas explican la situación y el siguiente paso; los resultados (<code>.rec-result</code>) confirman un cálculo o una validación justo al lado del campo que la produjo. El icono y el color acompañan, nunca sustituyen al texto.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="alert" data-s="14"></span> Alertas de bloque</span>
+          </div>
+          <div class="demo-b col">
+            <div class="alert-box amber">
+              <span data-i="alert" data-s="16"></span>
+              <div><b>Falta la foto.</b> Con un monto distinto al esperado es obligatoria.
+                <ul class="alert-ul"><li>Adjunta la foto del recibo o corrige el monto si fue un error de digitación.</li></ul>
+              </div>
+            </div>
+            <div class="alert-box blue">
+              <span data-i="info" data-s="16"></span>
+              <div><b>El optimizador propone un orden nuevo para 17 paradas.</b> Ahorra 4,2 km y 11 minutos frente al orden actual. Puedes aplicarlo o restaurar el orden original cuando quieras.</div>
+            </div>
+            <div class="alert-box green">
+              <span data-i="check" data-s="16"></span>
+              <div><b>Rendición validada con diferencia dentro de la tolerancia.</b> Recibido $ 1.445.000 frente a $ 1.450.000 a rendir (diferencia − $ 5.000, tolerancia $ 10.000). La ruta queda Validada.</div>
+            </div>
+            <div class="alert-box red">
+              <span data-i="alert" data-s="16"></span>
+              <div><b>El comprobante de la transferencia no se ve.</b> Vuelve a tomar la foto con buena luz o pídele al conductor que la reemplace antes de validar.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="check" data-s="14"></span> Resultados de validación</span>
+            <span class="demo-note">Van al lado del campo o del cálculo que los produce</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="rec-result ok"><span data-i="check" data-s="15"></span><div><b>Todo cuadra.</b> Recibido $ 1.450.000 frente a $ 1.450.000 a rendir. Puedes validar el cierre.</div></div>
+            <div class="rec-result warn"><span data-i="alert" data-s="15"></span><div><b>Nuevo recibido: $ 1.445.000.</b> Diferencia − $ 5.000: queda dentro de la tolerancia ($ 10.000) y podrás validar el cierre.</div></div>
+            <div class="rec-result bad"><span data-i="alert" data-s="15"></span><div><b>Faltan $ 50.000.</b> La ruta sigue observada hasta que la diferencia sea $ 0 o quede dentro de la tolerancia.</div></div>
+            <div class="rec-result neutral"><span data-i="info" data-s="15"></span><div><b>Sin recibir todavía.</b> El efectivo se rinde al día siguiente; registra lo recibido para poder validar.</div></div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Diferencia de caja</div>
+            <div class="demo-row" style="gap:8px">
+              <span class="diff-pill ok"><span data-i="check" data-s="14"></span> $ 0 · cuadra</span>
+              <span class="diff-pill warn"><span data-i="alert" data-s="14"></span> − $ 5.000 · dentro de tolerancia</span>
+              <span class="diff-pill bad"><span data-i="alert" data-s="14"></span> − $ 50.000 · fuera de tolerancia</span>
+              <span class="diff-pill gray"><span data-i="clock" data-s="14"></span> Pendiente de recibir</span>
+            </div>
+            <div class="divider"></div>
+            <div class="demo-sub">Error de campo (reemplaza a la ayuda)</div>
+            <div style="max-width:460px">
+              <div class="field">
+                <label class="field-lab" for="err-demo">Comentario de observación <span class="req">*</span></label>
+                <textarea class="input has-error" id="err-demo" rows="2" aria-invalid="true" aria-describedby="err-demo-msg"></textarea>
+                <span class="field-err show" id="err-demo-msg" role="alert"><span data-i="alert" data-s="14"></span><span>Escribe el motivo de la observación: sin comentario no se puede observar el cierre.</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 15. Modal ================= -->
+      <section class="doc-sec" id="modal">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 15</span>
+          <h2>Modal</h2>
+          <p>Tres partes: título con contexto, cuerpo con el dato o el campo que se necesita y pie con <b>Cancelar</b> a la izquierda de la acción. Para observar un cierre o una carga, el comentario es obligatorio. La acción destructiva va en rojo; la confirmación normal, en azul marino o verde.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="window" data-s="14"></span> Observar cierre · ejemplo estático</span>
+            <span class="demo-note">Así se ve dentro del panel</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="modal"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b tint">
+            <div class="modal-demo-box">
+              <div class="modal" role="group" aria-label="Ejemplo de modal Observar cierre">
+                <div class="modal-h">
+                  <div class="modal-h-t">
+                    <h2>Observar cierre</h2>
+                    <p class="sub">Ruta Norte 1 · Andrés Pérez · cerrada 17:42</p>
+                  </div>
+                  <button type="button" class="icon-btn" aria-label="Cerrar" tabindex="-1"><span data-i="x" data-s="16"></span></button>
+                </div>
+                <div class="modal-b">
+                  <div class="ln"><span>Efectivo declarado por el conductor</span><b>$ 1.240.000</b></div>
+                  <div class="ln"><span>Efectivo recibido hoy</span><b>$ 1.190.000</b></div>
+                  <div class="ln total"><span>Diferencia</span><b class="text-red">− $ 50.000</b></div>
+                  <div class="field">
+                    <label class="field-lab" for="static-com">Comentario <span class="req">*</span></label>
+                    <textarea class="input" id="static-com" rows="3" tabindex="-1" placeholder="Explica qué falta para poder revisarlo"></textarea>
+                    <span class="field-help">Obligatorio para observar. Andrés lo verá al sincronizar.</span>
+                  </div>
+                </div>
+                <div class="modal-f">
+                  <button type="button" class="btn ghost" tabindex="-1">Cancelar</button>
+                  <button type="button" class="btn danger" tabindex="-1">Observar cierre</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b grid2" style="border-top:1px solid #eef2f7">
+            <div class="doc-col">
+              <div class="pcard" style="margin:0">
+                <div class="pcard-h"><div><h3>Reglas del modal</h3><div class="sub">Iguales en panel y en la hoja del teléfono</div></div></div>
+                <div class="kv-list">
+                  <div><span>Título</span><b>Verbo + objeto: “Observar cierre”, “Recibir rendición”, “Aprobar carga”</b></div>
+                  <div><span>Contexto</span><b>Ruta, conductor y hora en el subtítulo; nunca un modal sin sujeto</b></div>
+                  <div><span>Cuerpo</span><b>El dato que se confirma con montos completos. Si es una observación, campo de comentario obligatorio</b></div>
+                  <div><span>Pie</span><b>Cancelar (fantasma) + acción (primaria, verde para confirmar, roja para observar o eliminar)</b></div>
+                  <div><span>Teclado y foco</span><b>Se abre con el foco en el primer campo; Tab queda atrapado dentro; Escape y clic en el fondo cierran; el foco vuelve al botón que abrió</b></div>
+                  <div><span>Scroll</span><b>El fondo no hace scroll (<code>body.modal-open</code>); el cuerpo del modal sí cuando es largo</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="doc-col">
+              <div class="alert-box blue" style="margin:0">
+                <span data-i="info" data-s="16"></span>
+                <div><b>El modal no reemplaza la página.</b> Es para confirmar algo puntual o pedir un dato obligatorio (comentario, monto recibido, medio de pago). Las tareas largas van en una pantalla propia.</div>
+              </div>
+              <div class="alert-box amber" style="margin:0">
+                <span data-i="alert" data-s="16"></span>
+                <div><b>Si falta el comentario</b> no se cierra el modal: el campo se marca en rojo y el error dice “Escribe el motivo de la observación…”. El botón no queda deshabilitado en silencio.</div>
+              </div>
+              <button type="button" class="btn primary" data-open-modal="observe"><span data-i="eye" data-s="15"></span> Abrir modal real (Observar cierre)</button>
+              <div class="phone-cap" style="text-align:left;margin-top:-4px">Se abre con overlay, valida el comentario y muestra el toast de confirmación.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 16. Toast ================= -->
+      <section class="doc-sec" id="toast">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 16</span>
+          <h2>Toast</h2>
+          <p>Confirmación breve que aparece abajo al centro durante 2,8 segundos. Sirve para decir “listo” después de una acción; nunca reemplaza el estado de la pantalla ni cuenta como única confirmación de dinero.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="message" data-s="14"></span> Variantes</span>
+            <span class="demo-note">Fondo azul marino para confirmar; fondo cálido oscuro para advertencia</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="toast"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b">
+            <div class="toast-stack">
+              <div class="toast ok inline" role="status"><span data-i="check" data-s="16"></span><span>Entrega registrada · queda en el teléfono</span></div>
+              <div class="toast ok inline" role="status"><span data-i="check" data-s="16"></span><span>Cierre validado · la ruta queda Validada</span></div>
+              <div class="toast warn inline" role="status"><span data-i="wifiOff" data-s="16"></span><span>Sin señal · 3 cambios quedan en el teléfono</span></div>
+              <div class="toast inline" role="status"><span data-i="info" data-s="16"></span><span>Reembolso marcado como pagado</span></div>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Pruébalo en vivo</div>
+            <div class="demo-row">
+              <button type="button" class="btn green" data-toast="ok"><span data-i="check" data-s="15"></span> Confirmación de entrega</button>
+              <button type="button" class="btn primary" data-toast="ok2"><span data-i="check" data-s="15"></span> Cierre validado</button>
+              <button type="button" class="btn orange" data-toast="warn"><span data-i="wifiOff" data-s="15"></span> Sin señal</button>
+              <button type="button" class="btn ghost" data-toast="info"><span data-i="cash" data-s="15"></span> Reembolso pagado</button>
+            </div>
+            <div class="divider"></div>
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Cuándo usarlo</div>
+                <div class="dd-b"><ul>
+                  <li>Después de guardar, validar, aprobar o marcar algo como pagado.</li>
+                  <li>Para avisar que un cambio quedó guardado en el teléfono sin señal.</li>
+                  <li>Con el resultado concreto: “Reembolso marcado como pagado”, no “Operación exitosa”.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no">
+                <div class="dd-h"><span data-i="x" data-s="14"></span> Cuándo no</div>
+                <div class="dd-b"><ul>
+                  <li>Para errores que requieren corregir algo: eso va en el campo o en una alerta fija.</li>
+                  <li>Como único aviso de que una ruta quedó validada u observada: el estado en la pantalla debe reflejarlo.</li>
+                  <li>Para mensajes de más de dos líneas ni para pedir decisiones.</li>
+                </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 17. Sincronización ================= -->
+      <section class="doc-sec" id="sincronizacion">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 17</span>
+          <h2>Sincronización</h2>
+          <p>El estado de sincronización vive siempre visible en la cabecera de la app del conductor y en el encabezado de la ruta del panel. Nunca bloquea: el conductor puede seguir trabajando sin señal y la app explica dónde quedaron sus cambios.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="sync" data-s="14"></span> Barra de sincronización en vivo</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="syncBar"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b col" id="sync-demo">
+            <div class="demo-row">
+              <div data-toggle-group class="seg-toggle" role="group" aria-label="Estado de sincronización">
+                <button type="button" data-sync="offline" class="active"><span data-i="wifiOff" data-s="14"></span> Sin señal</button>
+                <button type="button" data-sync="syncing"><span data-i="refresh" data-s="14"></span> Sincronizando</button>
+                <button type="button" data-sync="ok"><span data-i="check" data-s="14"></span> Todo sincronizado</button>
+              </div>
+              <button type="button" class="btn primary sm" id="sync-sim"><span data-i="cloudUp" data-s="14"></span> Simular sincronización</button>
+            </div>
+
+            <div class="sync-bar offline" data-state="offline" role="status" aria-live="polite">
+              <div class="sync-ic"><span data-i="wifiOff" data-s="16"></span></div>
+              <div class="sync-txt"><b>Sin señal · 3 pendientes</b><span>Se sube cuando vuelva la señal</span></div>
+              <div class="sync-act"><button type="button" class="btn ghost sm" onclick="showToast('Buscando señal… los cambios siguen guardados en el teléfono', 'warn')">Reintentar</button></div>
+            </div>
+            <div class="sync-bar syncing" data-state="syncing" role="status" aria-live="polite" hidden>
+              <div class="sync-ic"><span class="spin" data-i="refresh" data-s="16"></span></div>
+              <div class="sync-txt"><b>Sincronizando…</b><span>2 de 3 cambios · no cierres la app</span></div>
+              <div class="sync-act"><span class="pill blue sm">En curso</span></div>
+            </div>
+            <div class="sync-bar ok" data-state="ok" role="status" aria-live="polite" hidden>
+              <div class="sync-ic"><span data-i="check" data-s="16"></span></div>
+              <div class="sync-txt"><b>Todo sincronizado · 17:42</b><span>Nada pendiente en el teléfono</span></div>
+              <div class="sync-act"><span class="pill green sm"><span class="pdot"></span>Al día</span></div>
+            </div>
+            <div class="hint" id="sync-detail"><span data-i="info" data-s="14"></span>Sin señal: el conductor sigue trabajando; los 3 cambios quedan guardados en el teléfono.</div>
+          </div>
+          <div class="demo-b tint">
+            <div class="demo-sub">Versiones compactas</div>
+            <div class="doc-flex">
+              <div class="nav-frame" style="flex:1;min-width:250px">
+                <div class="demo-b dark" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:12px;flex-wrap:wrap">
+                  <div><div style="font-size:11px;color:#bfdbfe;font-weight:600">Cabecera de la app</div><div style="font-size:16px;font-weight:800">Ruta Norte 1</div></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <span class="sync-pill off"><span data-i="wifiOff" data-s="11"></span> Sin señal · 3</span>
+                    <span class="sync-pill"><span data-i="wifi" data-s="11"></span> Al día</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nav-frame" style="flex:1;min-width:250px">
+                <div class="demo-b" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                  <span class="sync-chip on"><span data-i="wifi" data-s="12"></span> Sincronizada 17:42</span>
+                  <span class="sync-chip off"><span data-i="wifiOff" data-s="12"></span> Sin señal · última sync 16:58</span>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Qué decir siempre</div>
+                <div class="dd-b"><ul>
+                  <li><b>Cuántos cambios faltan</b> y desde cuándo: “Sin señal · 3 pendientes”.</li>
+                  <li><b>Qué está pasando</b> ahora: “Sincronizando… 2 de 3”.</li>
+                  <li><b>La hora de la última subida</b> cuando todo está al día: “Todo sincronizado · 17:42”.</li>
+                  <li><b>Dónde quedó guardado</b>: “Guardado en el teléfono · se sube cuando vuelva la señal”.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no">
+                <div class="dd-h"><span data-i="x" data-s="14"></span> Qué nunca decir</div>
+                <div class="dd-b"><ul>
+                  <li>“Error de conexión, intente otra vez” o cualquier mensaje que frene el trabajo.</li>
+                  <li>“Sincronizado” sin hora cuando hay cambios pendientes.</li>
+                  <li>Un spinner sin texto que dure más de lo normal sin decir cuántos cambios faltan.</li>
+                  <li>Pedir confirmación para reintentar: la cola reintenta sola y “Reintentar” solo adelanta el intento.</li>
+                </ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 18. Navegación ================= -->
+      <section class="doc-sec" id="navegacion">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 18</span>
+          <h2>Navegación</h2>
+          <p>El panel usa una barra lateral azul marino con el ítem activo marcado en ámbar; la app usa una cabecera oscura, barras de pestañas abajo y subpantallas con botón de volver. En ambos casos el ítem activo se reconoce por color, franja e icono, no solo por color.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="menu" data-s="14"></span> Barra lateral del panel</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="navSide"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b grid2">
+            <div class="nav-frame" style="background:#0b1730;padding:10px;border-color:#0b1730">
+              <aside class="side" aria-label="Ejemplo de barra lateral" style="max-width:none;border-radius:12px">
+                <div class="side-brand">
+                  <div class="logo" aria-hidden="true">WJ</div>
+                  <div class="sb-t"><strong>WJ Logistic</strong><span>Panel del coordinador</span></div>
+                </div>
+                <nav class="side-nav">
+                  <div class="side-group-title">Operación</div>
+                  <a class="side-item" href="#navegacion" onclick="return false"><span data-i="grid" data-s="16"></span>Tablero</a>
+                  <a class="side-item active" href="#navegacion" onclick="return false" aria-current="true"><span data-i="route" data-s="16"></span>Rutas <span class="nbadge">3</span></a>
+                  <a class="side-item" href="#navegacion" onclick="return false"><span data-i="truck" data-s="16"></span>Flota</a>
+                  <a class="side-item" href="#navegacion" onclick="return false"><span data-i="fuel" data-s="16"></span>Combustible <span class="nbadge">2</span></a>
+                  <div class="side-group-title">Administración</div>
+                  <a class="side-item" href="#navegacion" onclick="return false"><span data-i="store" data-s="16"></span>Clientes</a>
+                  <a class="side-item" href="#navegacion" onclick="return false"><span data-i="settings" data-s="16"></span>Configuración</a>
+                </nav>
+              </aside>
+            </div>
+            <div class="doc-col">
+              <div class="pcard" style="margin:0">
+                <div class="pcard-h"><div><h3>Reglas de la barra lateral</h3></div></div>
+                <div class="kv-list">
+                  <div><span>Fondo</span><b>Degradado azul marino <code>#0b1730 → #10224a</code>; texto <code>#c7d3e5</code></b></div>
+                  <div><span>Activo</span><b>Franja ámbar de 3 px a la izquierda, fondo ámbar traslúcido e icono <code>#fbbf24</code></b></div>
+                  <div><span>Contador</span><b>Insignia ámbar con texto oscuro (<code>.nbadge</code>) para pendientes que piden atención</b></div>
+                  <div><span>Angosta</span><b>Bajo 1500 px se colapsa a 60 px: solo iconos y el contador como punto</b></div>
+                  <div><span>Cabecera</span><b>Logo WJ + nombre; el pie muestra el usuario y su rol</b></div>
+                </div>
+              </div>
+              <div class="alert-box blue" style="margin:0">
+                <span data-i="info" data-s="16"></span>
+                <div><b>Un solo lugar para cada cosa:</b> el panel tiene secciones fijas (Operación, Administración); los pendientes que exigen acción llevan insignia, nunca solo un cambio de color.</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-b tint" style="border-top:1px solid #eef2f7">
+            <div class="demo-sub">App del conductor · cabecera, subpantalla y pestañas</div>
+            <div class="demo-row" style="align-items:stretch;gap:14px">
+              <div class="nav-frame" style="flex:1;min-width:260px;max-width:360px">
+                <div class="d-head" style="border-radius:0">
+                  <div class="d-head-top">
+                    <div>
+                      <div class="d-hello">Hola, Andrés</div>
+                      <div class="d-route">Ruta Norte 1</div>
+                      <div class="d-route-sub">17 paradas · van KLX 482</div>
+                    </div>
+                    <span class="sync-pill off"><span data-i="wifiOff" data-s="11"></span> Sin señal</span>
+                  </div>
+                </div>
+                <div class="ptabs" style="border-radius:0 0 12px 12px">
+                  <button type="button" class="ptab active"><span data-i="route" data-s="19"></span>Ruta</button>
+                  <button type="button" class="ptab"><span data-i="fuel" data-s="19"></span>Combustible</button>
+                  <button type="button" class="ptab"><span data-i="wallet" data-s="19"></span>Caja</button>
+                  <button type="button" class="ptab"><span data-i="more" data-s="19"></span>Más<span class="tab-badge">2</span></button>
+                </div>
+              </div>
+              <div class="nav-frame" style="flex:1;min-width:260px;max-width:360px">
+                <div class="topbar-sub">
+                  <button type="button" class="back-btn" aria-label="Volver"><span data-i="arrowLeft" data-s="17"></span></button>
+                  <div><div class="topbar-title">Tienda La Esquina</div><div class="topbar-subtitle">Parada 2 de 17 · El Poblado</div></div>
+                </div>
+                <div class="demo-b" style="background:var(--bg)">
+                  <div class="phone-cap" style="margin:0;text-align:left">La subpantalla repite el nombre del cliente y la posición de la parada. El botón de volver mide 36 px en el mockup y 44 px en la app instalada.</div>
+                  <div class="demo-row" style="margin-top:10px">
+                    <button type="button" class="btn soft touch"><span data-i="pin" data-s="16"></span> Abrí en Google Maps</button>
+                  </div>
+                </div>
+              </div>
+              <div class="doc-col" style="min-width:230px">
+                <div class="alert-box amber" style="margin:0">
+                  <span data-i="info" data-s="16"></span>
+                  <div><b>Cabecera oscura:</b> saludo + nombre de la ruta + placa, con la pill de sincronización siempre a la vista.</div>
+                </div>
+                <div class="alert-box blue" style="margin:0">
+                  <span data-i="info" data-s="16"></span>
+                  <div><b>Pestañas inferiores:</b> 56–62 px de alto, icono + texto de 10,5 px y franja azul de 26 px sobre la activa. Los pendientes usan insignia roja.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 19. Mapa ================= -->
+      <section class="doc-sec" id="mapa">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 19</span>
+          <h2>Mapa</h2>
+          <p>En el prototipo el mapa es un SVG propio; en producción se usa Leaflet + OpenStreetMap. Los marcadores van numerados y el color indica el estado; la ruta actual es una línea discontinua azul marino y la propuesta, una línea continua azul. Clic o Enter en un marcador para ver su detalle.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="map" data-s="14"></span> Ruta propuesta vs. ruta actual</span>
+            <span class="demo-note">Calle 80 · Medellín (esquema)</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-code="mapMarker"><span data-i="code" data-s="13"></span> Ver código</button></div>
+          </div>
+          <div class="demo-b col" style="gap:12px">
+            <div id="map-demo" class="map-wrap">
+              <svg class="map-svg" viewBox="0 0 640 360" role="img" aria-label="Mapa de ejemplo: bodega y 4 paradas. 1 entregada, 2 siguiente, 3 pendiente, 4 no entregada. La ruta propuesta ahorra 4,2 km frente a la actual.">
+                <rect x="0" y="0" width="640" height="360" fill="#f1f5f0"/>
+                <rect class="mp-park" x="240" y="30" width="90" height="46" rx="10"/>
+                <rect class="mp-park" x="510" y="235" width="70" height="70" rx="12"/>
+                <rect class="mp-block" x="130" y="182" width="70" height="44" rx="6"/>
+                <rect class="mp-block" x="370" y="104" width="90" height="40" rx="6"/>
+                <rect class="mp-block" x="130" y="264" width="80" height="44" rx="6"/>
+                <!-- red vial -->
+                <path class="mp-road" d="M-10 90 H650 M-10 170 H650 M-10 250 H650 M-10 330 H650 M100 -10 V370 M230 -10 V370 M360 -10 V370 M490 -10 V370 M600 -10 V370"/>
+                <path class="mp-road-2" d="M-10 90 H650 M-10 170 H650 M-10 250 H650 M-10 330 H650 M100 -10 V370 M230 -10 V370 M360 -10 V370 M490 -10 V370 M600 -10 V370"/>
+                <path class="mp-water" d="M628 370 C 610 310, 636 250, 618 190 S 632 80, 622 -10"/>
+                <!-- ruta actual (discontinua, rodea) vs. propuesta (continua) -->
+                <polyline class="mp-route-actual" points="90,300 190,230 450,210 310,150 540,95"/>
+                <polyline class="mp-route-prop" points="90,300 190,230 310,150 450,210 540,95"/>
+                <!-- marcadores numerados por estado -->
+                <g class="mp-dot mp-base" data-stop="base" tabindex="0" role="button" aria-label="Bodega WJ Logistic"><circle cx="90" cy="300" r="14"/><text class="mp-base-t" x="90" y="300">B</text></g>
+                <g class="mp-dot mp-done" data-stop="1" tabindex="0" role="button" aria-label="Supermercado El Sol: Entregada"><circle cx="190" cy="230" r="13"/><text class="mp-num" x="190" y="230">1</text></g>
+                <g class="mp-dot mp-next" data-stop="2" tabindex="0" role="button" aria-label="Tienda La Esquina: Siguiente"><circle cx="310" cy="150" r="14"/><text class="mp-num on-amber" x="310" y="150">2</text></g>
+                <g class="mp-dot mp-pend" data-stop="3" tabindex="0" role="button" aria-label="Autoservicio La 80: Pendiente"><circle cx="450" cy="210" r="13"/><text class="mp-num" x="450" y="210">3</text></g>
+                <g class="mp-dot mp-not" data-stop="4" tabindex="0" role="button" aria-label="Minimercado San Juan: No entregada"><circle cx="540" cy="95" r="13"/><text class="mp-num" x="540" y="95">4</text></g>
+              </svg>
+              <div class="map-legend">
+                <span><i style="background:var(--navy)"></i>Bodega</span>
+                <span><i style="background:var(--green)"></i>Entregada</span>
+                <span><i style="background:var(--amber)"></i>Siguiente</span>
+                <span><i style="background:var(--navy3)"></i>Pendiente</span>
+                <span><i style="background:var(--muted2)"></i>No entregada</span>
+                <span><i class="lg-line" style="background:var(--blue)"></i>Ruta propuesta</span>
+                <span><i class="lg-line dashed"></i>Ruta actual</span>
+              </div>
+            </div>
+            <div class="map-info" id="map-info" aria-live="polite"></div>
+            <div class="doc-flex">
+              <div class="doc-col">
+                <div class="pcard" style="margin:0">
+                  <div class="pcard-h"><div><h3>Reglas del mapa</h3></div></div>
+                  <div class="kv-list">
+                    <div><span>Marcadores</span><b>Numerados en el orden de la parada. El color y el número dicen el estado sin necesidad de abrir nada</b></div>
+                    <div><span>Siguiente</span><b>Círculo ámbar más grande, con borde oscuro y número oscuro; coincide con la tarjeta de parada</b></div>
+                    <div><span>Bodega</span><b>Círculo azul marino con la letra B en ámbar; origen y cierre de la ruta</b></div>
+                    <div><span>Líneas</span><b>Actual: discontinua azul marino. Propuesta: continua azul, más gruesa. Nunca solo por color: también cambia el trazo</b></div>
+                    <div><span>Producción</span><b>Leaflet + OpenStreetMap, sin credenciales en el celular. El SVG propio queda para el prototipo y modo sin conexión</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="doc-col">
+                <div class="alert-box blue" style="margin:0">
+                  <span data-i="info" data-s="16"></span>
+                  <div><b>El optimizador muestra las dos rutas a la vez</b> para que el coordinador compare antes de aplicar. Al aplicar, la línea propuesta pasa a ser la actual y el orden de las paradas se actualiza en toda la app.</div>
+                </div>
+                <div class="alert-box amber" style="margin:0">
+                  <span data-i="alert" data-s="16"></span>
+                  <div><b>Accesible:</b> cada marcador es un <code>&lt;g role="button" tabindex="0"&gt;</code> con <code>aria-label</code> (“Tienda La Esquina: Siguiente”) y la leyenda repite el significado de cada color.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 20. Personas, tiempo y pasos ================= -->
+      <section class="doc-sec" id="otros">
+        <header class="sec-head">
+          <span class="sec-kicker">Componentes · 20</span>
+          <h2>Personas, tiempo y pasos</h2>
+          <p>Piezas pequeñas que ordenan la información: avatar con iniciales, ficha de persona, lista de datos clave, línea de tiempo con hora, pasos numerados y pantallas de estado vacío o de éxito.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="users" data-s="14"></span> Personas y datos clave</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="doc-col">
+              <div class="demo-sub">Avatares con iniciales</div>
+              <div class="demo-row" style="gap:10px;align-items:center">
+                <span class="avatar">AP</span>
+                <span class="avatar lg">CR</span>
+                <span class="avatar lg amber">MO</span>
+                <span class="avatar lg soft">DG</span>
+                <span class="avatar xl">AP</span>
+              </div>
+              <div class="pcard" style="margin:0">
+                <div class="person">
+                  <div class="avatar lg">AP</div>
+                  <div class="person-t"><b>Andrés Pérez</b><span>300 123 4567 · licencia C2 · vence 14 ago 2027</span></div>
+                  <span class="pill green sm"><span class="pdot"></span>En ruta</span>
+                </div>
+                <div class="person" style="padding-top:0">
+                  <div class="avatar lg amber">MO</div>
+                  <div class="person-t"><b>Marta Ospina</b><span>320 555 0163 · licencia C2 · vence 22 nov 2027</span></div>
+                  <span class="pill red sm"><span class="pdot"></span>Observada</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-col">
+              <div class="demo-sub">Ficha en dos columnas</div>
+              <div class="pcard" style="margin:0">
+                <div class="pcard-h"><div><h3>Vehículo · KLX 482</h3><div class="sub">Renault Kangoo · blanca · 2019</div></div><div class="pcard-tools"><span class="pill green"><span class="pdot"></span>Activa</span></div></div>
+                <div class="kv-list two">
+                  <div><span>SOAT</span><b>Vence 12 mar 2027 <span class="pill amber sm">Por vencer</span></b></div>
+                  <div><span>Tecnomecánica</span><b>Vence 08 ago 2027</b></div>
+                  <div><span>Odómetro</span><b class="tnum">48.215 km</b></div>
+                  <div><span>Rendimiento</span><b>9,4 km/gal</b></div>
+                  <div><span>Conductor</span><b>Andrés Pérez</b></div>
+                  <div><span>Placa</span><b><span class="plate">KLX 482</span></b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="clock" data-s="14"></span> Línea de tiempo y pasos</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="pcard" style="margin:0">
+              <div class="pcard-h"><div><h3>Trazabilidad de la ruta</h3><div class="sub">Todo ajuste queda con quién, cuándo y por qué</div></div></div>
+              <div class="tl">
+                <div class="tl-item"><div class="tl-time">07:10</div><div class="tl-dot t-navy"><span data-i="truck" data-s="12"></span></div><div class="tl-text"><b>Salida de bodega</b> · 17 paradas asignadas · van KLX 482</div></div>
+                <div class="tl-item"><div class="tl-time">09:22</div><div class="tl-dot t-green"><span data-i="check" data-s="12"></span></div><div class="tl-text"><b>Parada 1 entregada</b> · Supermercado El Sol · $ 240.000 en efectivo</div></div>
+                <div class="tl-item"><div class="tl-time">11:05</div><div class="tl-dot t-red"><span data-i="x" data-s="12"></span></div><div class="tl-text"><b>Parada 4 no entregada</b> · cliente cerrado · se reprograma para el lunes</div></div>
+                <div class="tl-item"><div class="tl-time">12:40</div><div class="tl-dot t-amber"><span data-i="fuel" data-s="12"></span></div><div class="tl-text"><b>Carga de combustible</b> · 8,2 gal · $ 138.580 · pagó con plata propia</div></div>
+                <div class="tl-item"><div class="tl-time">16:35</div><div class="tl-dot t-navy"><span data-i="lock" data-s="12"></span></div><div class="tl-text"><b>Cierre de ruta</b> · declaró $ 1.450.000 en efectivo · pendiente de rendición</div></div>
+                <div class="tl-item"><div class="tl-time">17:42</div><div class="tl-dot"><span data-i="cloudUp" data-s="12"></span></div><div class="tl-text"><b>Todo sincronizado</b> · quedó pendiente la rendición del día siguiente</div></div>
+              </div>
+            </div>
+            <div class="doc-col">
+              <div class="demo-sub">Pasos del cierre y la rendición</div>
+              <div class="steps-card" style="grid-template-columns:1fr">
+                <div class="step"><div class="step-n">1</div><div><b>El conductor cierra la ruta</b><span>Cuenta el efectivo que lleva, declara el monto y la ruta queda <b>Cerrada · pendiente de rendición</b>.</span></div></div>
+                <div class="step"><div class="step-n">2</div><div><b>Al día siguiente entrega el efectivo</b><span>El coordinador registra lo recibido en el panel; si hay diferencia, puede observarla con comentario.</span></div></div>
+                <div class="step"><div class="step-n">3</div><div><b>Se valida la rendición</b><span>Si cuadra (o queda dentro de la tolerancia), la ruta pasa a <b>Validada</b>. Los reembolsos de plata propia se marcan como pagados.</span></div></div>
+              </div>
+              <div class="doc-row">
+                <span class="pill amber"><span data-i="clock" data-s="12"></span> Cerrada · pendiente de rendición</span>
+                <span data-i="arrowRight" data-s="14" style="color:var(--muted2)"></span>
+                <span class="pill green"><span data-i="check" data-s="12"></span> Validada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="check" data-s="14"></span> Estados vacíos y de éxito</span>
+          </div>
+          <div class="demo-b grid2">
+            <div class="pcard" style="margin:0">
+              <div class="empty-state">
+                <div class="empty-ico"><span data-i="check" data-s="28"></span></div>
+                <h3>No hay novedades abiertas</h3>
+                <p>Cuando un conductor reporte un cliente cerrado, una dirección errada o un vehículo con falla, aparece aquí.</p>
+                <button type="button" class="btn ghost sm" onclick="showToast('Viendo novedades cerradas (demo)', 'info')"><span data-i="clock" data-s="13"></span> Ver cerradas</button>
+              </div>
+            </div>
+            <div class="done-screen">
+              <div class="big-ic green"><span data-i="check" data-s="28"></span></div>
+              <h3>¡Ruta cerrada!</h3>
+              <p>Tu cierre quedó guardado en el teléfono. Llevas <b>$ 1.450.000</b> en efectivo para rendir mañana en la bodega.</p>
+              <div class="done-actions">
+                <button type="button" class="btn green block" onclick="showToast('Cierre guardado · se sube cuando vuelva la señal', 'ok')"><span data-i="cloudUp" data-s="16"></span> Guardar en el teléfono</button>
+                <button type="button" class="btn ghost block" onclick="showToast('Volviendo a la ruta (demo)', 'info')">Volver a la ruta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 21. Microcopy ================= -->
+      <section class="doc-sec" id="microcopy">
+        <header class="sec-head">
+          <span class="sec-kicker">Patrones · 21</span>
+          <h2>Microcopy</h2>
+          <p>La app del conductor habla en voseo antioqueño, con frases cortas y en positivo; el panel habla neutro y directo. En los dos, un error dice qué pasó y qué hacer, y toda cifra de dinero va completa en pesos colombianos.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="message" data-s="14"></span> La misma situación en cada superficie</span>
+          </div>
+          <div class="demo-b pad0">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th style="width:20%">Situación</th><th style="width:40%">App del conductor · voseo</th><th style="width:40%">Panel · neutro</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="t-name">Guardar sin señal</td><td>“Guardado en el teléfono · se sube cuando vuelva la señal”</td><td>“Pendiente de sincronizar”</td></tr>
+                  <tr><td class="t-name">Monto distinto al esperado</td><td>“Falta la foto: con un monto distinto al esperado es obligatoria.”</td><td>“La foto es obligatoria cuando el monto cobrado difiere del esperado.”</td></tr>
+                  <tr><td class="t-name">Ir a la dirección</td><td>“Abrí en Google Maps”</td><td>“Ver ubicación en el mapa”</td></tr>
+                  <tr><td class="t-name">El dinero coincide</td><td>“Todo cuadra.”</td><td>“Diferencia $ 0: se puede validar el cierre.”</td></tr>
+                  <tr><td class="t-name">Falta efectivo</td><td>“Falta dinero: revisá el conteo antes de cerrar.”</td><td>“Faltan $ 50.000 para completar la rendición.”</td></tr>
+                  <tr><td class="t-name">Cierre de la ruta</td><td>“Cerraste la ruta. Mañana rendís el efectivo en la bodega.”</td><td>“Ruta cerrada · pendiente de rendición”</td></tr>
+                  <tr><td class="t-name">Acciones del coordinador</td><td>—</td><td>“Registrar recibido” · “Validar cierre” · “Observar” · “Aprobar carga” · “Marcar como pagado” · “Restaurar orden”</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="demo-b tint">
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Sí</div>
+                <div class="dd-b"><ul>
+                  <li><b>Errores accionables:</b> qué pasó y qué hacer. “Falta la foto: con un monto distinto al esperado es obligatoria.”</li>
+                  <li><b>Dinero completo:</b> <code>$ 1.250.000</code>, nunca “1,25 M” ni “$1.250.000” sin espacio. En formularios y confirmaciones va el número completo.</li>
+                  <li><b>Voseo en la app:</b> “Revisá”, “Podés”, “Abrí”, “Guardá”; nunca “Usted” ni “Introduzca”.</li>
+                  <li><b>Positivo y corto:</b> una idea por frase; el conductor lee de pie y con una mano.</li>
+                  <li><b>Lenguaje del negocio:</b> rendir, cuadre, placa, galones, ticket, novedad, plata propia.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no">
+                <div class="dd-h"><span data-i="x" data-s="14"></span> No</div>
+                <div class="dd-b"><ul>
+                  <li><b>Errores técnicos:</b> “Error de validación”, “Error de conexión, intente otra vez”, “Request failed”.</li>
+                  <li><b>Culpar al usuario:</b> “Ingresó mal el monto”; mejor “El monto no coincide con lo esperado ($ 185.000).”</li>
+                  <li><b>Abreviaturas de dinero</b> en formularios o confirmaciones; en tarjetas KPI de espacio estrecho se permite el número completo con <code>.k-val.sm</code>.</li>
+                  <li><b>Mezclar idiomas:</b> “Guardar cambios” en la app del conductor; allí es “Guardá los cambios” o “Guardado en el teléfono”.</li>
+                  <li><b>Confirmar con un simple “OK”.</b> El botón dice la acción: “Observar cierre”, “Registrar recibido”, “Marcar como pagado”.</li>
+                </ul></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="demo-sub">Escala completa de pesos colombianos</div>
+            <div class="demo-row" style="gap:8px">
+              <span class="pill gray tnum">$ 0</span>
+              <span class="pill gray tnum">$ 5.000</span>
+              <span class="pill gray tnum">$ 185.000</span>
+              <span class="pill gray tnum">$ 1.250.000</span>
+              <span class="pill gray tnum">− $ 50.000</span>
+              <span class="pill gray tnum">+ $ 10.000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 22. Cómo usarlo ================= -->
+      <section class="doc-sec" id="handoff">
+        <header class="sec-head">
+          <span class="sec-kicker" id="handoff-title">Patrones · 22</span>
+          <h2>Cómo usarlo</h2>
+          <p>El UI kit son dos archivos que se copian tal cual en cualquier proyecto de WJ Logistic: <code>ui-kit.css</code> (tokens + componentes) e <code>icons.js</code> (iconos y formatos). Los otros tres archivos son solo esta página de documentación.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="file" data-s="14"></span> Archivos del kit</span>
+            <span class="demo-note">Carpeta <code>diseño/ui-kit/</code></span>
+          </div>
+          <div class="demo-b pad0">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Archivo</th><th>Qué contiene</th><th>Llevar a producción</th></tr></thead>
+                <tbody>
+                  <tr><td class="t-name"><code>ui-kit.css</code></td><td>Tokens <code>:root</code>, base, botones, pills, KPI, tarjetas, parada, tablas, formularios, mensajes, modal, toast, sincronización, mapa, navegación, personas y adaptación responsive</td><td><span class="pill green sm"><span data-i="check" data-s="11"></span> Sí</span></td></tr>
+                  <tr><td class="t-name"><code>icons.js</code></td><td>Catálogo <code>ICONS</code>, función <code>I(nombre, tamaño)</code> y utilidades <code>money()</code>, <code>signed()</code>, <code>parseNum()</code>, <code>inputNum()</code>, <code>esc()</code></td><td><span class="pill green sm"><span data-i="check" data-s="11"></span> Sí</span></td></tr>
+                  <tr><td class="t-name"><code>index.html</code></td><td>Esta documentación</td><td><span class="pill gray sm">No</span></td></tr>
+                  <tr><td class="t-name"><code>docs.css</code> · <code>app.js</code></td><td>Estilos y lógica solo de la página de documentación (demos, copiar, navegación)</td><td><span class="pill gray sm">No</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="code" data-s="14"></span> Cómo enlazarlo</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-copy-block="#link-code" data-copy-msg="Enlace copiado"><span data-i="copy" data-s="13"></span> Copiar</button></div>
+          </div>
+          <div class="demo-b">
+            <div class="code-wrap">
+              <div class="code-bar"><span>index.html</span><span class="pill gray sm">2 líneas</span></div>
+<pre class="code" id="link-code"><code>&lt;link rel="stylesheet" href="ui-kit.css"&gt;
+&lt;script src="icons.js"&gt;&lt;/script&gt;
+
+&lt;!-- El contenido de la página va dentro de un contenedor .ui para heredar
+     la tipografía, el foco visible y la reducción de movimiento --&gt;
+&lt;div class="ui"&gt; … &lt;/div&gt;</code></pre>
+            </div>
+            <div class="alert-box blue mt16" style="margin-bottom:0">
+              <span data-i="info" data-s="16"></span>
+              <div><b>Si el proyecto ya tiene sus propios tokens</b> (por ejemplo, variables de marca en otro archivo), conserva los nombres <code>--navy</code>, <code>--amber</code>, <code>--green</code>… y redefine solo sus valores: todos los componentes los leen de ahí. No dupliques valores hexadecimales dentro de los componentes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="droplet" data-s="14"></span> Tokens para copiar</span>
+            <div class="demo-tools"><button type="button" class="btn ghost sm" data-copy-el="#tokens-code" data-copy-msg="Tokens CSS copiados"><span data-i="copy" data-s="13"></span> Copiar tokens CSS</button></div>
+          </div>
+          <div class="demo-b pad0">
+            <div class="code-wrap" style="border-radius:0">
+              <div class="code-bar"><span>tokens.css · :root</span><span class="pill gray sm">Variables CSS</span></div>
+<pre class="code" id="tokens-code"><code></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h">
+            <span class="demo-tag"><span data-i="shield" data-s="14"></span> Antes de entregar una pantalla</span>
+          </div>
+          <div class="demo-b">
+            <div class="dd-grid">
+              <div class="dd-card yes">
+                <div class="dd-h"><span data-i="check" data-s="14"></span> Lista de chequeo</div>
+                <div class="dd-b"><ul>
+                  <li><b>Toque:</b> todo lo que se toca en el celular mide al menos 44 × 44 px.</li>
+                  <li><b>Foco:</b> se puede recorrer toda la pantalla con Tab y siempre se ve dónde está el foco.</li>
+                  <li><b>Color:</b> ningún estado depende solo del color; siempre hay texto y, si aplica, icono.</li>
+                  <li><b>Dinero:</b> montos completos en COP, con números tabulares, en formularios, cálculos y confirmaciones.</li>
+                  <li><b>Voz:</b> voseo en la app del conductor, neutro en el panel; errores que dicen qué hacer.</li>
+                  <li><b>Sin señal:</b> la pantalla funciona y dice cuántos cambios quedan pendientes.</li>
+                  <li><b>Sin dependencias:</b> no se agregaron librerías, fuentes ni llamadas externas.</li>
+                </ul></div>
+              </div>
+              <div class="dd-card no" style="border-color:#fde68a">
+                <div class="dd-h" style="background:var(--amber-l);color:var(--amber-d)"><span data-i="info" data-s="14"></span> Fuente de verdad</div>
+                <div class="dd-b">
+                  <p style="margin:0 0 8px">Si hay duda entre lo que muestra este kit y los documentos, mandan:</p>
+                  <ul>
+                    <li><b>Color, tipografía, componentes e iconografía:</b> <code>docs/fase-1-diseno.md</code> sección 9.</li>
+                    <li><b>Textos:</b> sección 10 del mismo documento.</li>
+                    <li><b>Pantallas completas:</b> los mockups aprobados, que usan estos mismos tokens y clases.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="demo-sub">Mockups que usan este kit</div>
+            <div class="demo-row">
+              <a class="btn ghost" href="../app-conductor/index.html"><span data-i="truck" data-s="15"></span> App del conductor (móvil)</a>
+              <a class="btn ghost" href="../panel-coordinador/index.html"><span data-i="window" data-s="15"></span> Panel del coordinador (escritorio)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span><b>WJ Logistic · UI Kit v0.2</b> · 26/12/2026 · HTML, CSS y JS puro, sin dependencias.</span>
+        <span>Hecho para el piloto de reparto en el Valle de Aburrá · <a href="#main">Volver arriba</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="live-modal-root" hidden></div>
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

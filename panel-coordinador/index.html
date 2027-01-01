@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WJ Logistic · Mockup Panel del coordinador</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="review">
+    <header class="review-top">
+      <div class="review-brand">
+        <div class="review-logo">WJ</div>
+        <div>
+          <div class="review-title">WJ Logistic · Mockup de alta fidelidad</div>
+          <div class="review-sub">Panel del coordinador · v0.2 · Decisiones cerradas 26/12/2026</div>
+        </div>
+      </div>
+      <div class="review-actions">
+        <button class="tool-btn" id="btn-map" type="button" onclick="toggleMap()">Pantallas</button>
+        <button class="tool-btn" id="btn-notes" type="button" onclick="toggleNotes()">Anotaciones</button>
+        <button class="tool-btn" id="btn-online" type="button" onclick="togglePhone()">Celular con señal</button>
+        <button class="tool-btn" type="button" onclick="resetDemo()">Reiniciar demo</button>
+      </div>
+    </header>
+
+    <div class="scrim" id="scrim" onclick="closeDrawers()"></div>
+
+    <div class="review-grid" id="review-grid">
+      <aside class="panel screen-map" id="screen-map" aria-label="Mapa de pantallas"></aside>
+
+      <main class="stage">
+        <div class="browser" id="browser">
+          <div class="browser-chrome">
+            <span class="b-dots"><i></i><i></i><i></i></span>
+            <span class="b-nav"><span class="b-arrow" id="b-back" title="Atrás" role="button" tabindex="0"></span><span class="b-arrow fwd" id="b-fwd" title="Adelante" role="button" tabindex="0"></span></span>
+            <span class="b-url" id="b-url">panel.wjlogistic.co/tablero</span>
+            <span class="b-live" id="b-live"></span>
+          </div>
+          <div class="p-scroll" id="p-scroll">
+            <div class="p-app" id="p-app"></div>
+          </div>
+          <div class="p-toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+        <div class="stage-caption" id="stage-caption"></div>
+      </main>
+
+      <aside class="panel notes" id="notes" aria-label="Anotaciones de diseño"></aside>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/optimizer.js"></script>
+  <script src="js/screens-ops.js"></script>
+  <script src="js/screens-route.js"></script>
+  <script src="js/screens-more.js"></script>
+  <script src="js/screens-admin.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
